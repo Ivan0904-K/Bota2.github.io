@@ -52,7 +52,7 @@
     position: absolute;
     width: 100%;
     max-width: 600px;
-    display: flex;
+    display: none; /* Исправляет наложение текста */
     flex-direction: column;
     align-items: center;
     justify-content: center;
@@ -62,14 +62,8 @@
     pointer-events: none;
   }
 
-  /* ПЕРВЫЙ СЛАЙД ВИДЕН СРАЗУ */
-  .slide:first-child {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    pointer-events: auto;
-  }
-
   .slide.active {
+    display: flex; /* Показываем только активный слайд */
     opacity: 1;
     transform: translateY(0) scale(1);
     pointer-events: auto;
@@ -152,6 +146,23 @@
   @keyframes tick { from { transform: translateX(-50%) rotate(0deg); } to { transform: translateX(-50%) rotate(360deg); } }
   @keyframes floatZ { 0% { opacity: 0; transform: translate(0, 0) scale(0.5); } 50% { opacity: 1; } 100% { opacity: 0; transform: translate(20px, -40px) scale(1.2); } }
 
+  /* Таблетка */
+  .pill-container { position: relative; width: 150px; height: 150px; display: flex; align-items: center; justify-content: center; }
+  .pill { width: 100px; height: 40px; background: linear-gradient(to right, #fff 50%, #e74c3c 50%); border-radius: 20px; transform: rotate(-45deg); box-shadow: 0 10px 20px rgba(0,0,0,0.4); animation: floatPill 3s ease-in-out infinite; }
+  .pain-wave { position: absolute; border: 2px solid rgba(231, 76, 60, 0.3); border-radius: 50%; animation: pulseWave 2s infinite; }
+  
+  @keyframes floatPill { 0%, 100% { transform: rotate(-45deg) translateY(0); } 50% { transform: rotate(-45deg) translateY(-10px); } }
+  @keyframes pulseWave { 0% { width: 40px; height: 40px; opacity: 1; } 100% { width: 150px; height: 150px; opacity: 0; } }
+
+  /* Сигарета */
+  .cigarette { width: 120px; height: 16px; background: #fff; border-radius: 8px; position: relative; transform: rotate(-15deg); box-shadow: 0 10px 20px rgba(0,0,0,0.5); }
+  .cigarette::before { content: ''; position: absolute; right: 0; top: 0; width: 30%; height: 100%; background: #d4a373; border-radius: 0 8px 8px 0; border-left: 2px dashed #e0c3a8; }
+  .cigarette::after { content: ''; position: absolute; right: 100%; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; background: #ff4500; border-radius: 50%; box-shadow: 0 0 15px 5px #ff4500; animation: burn 2s infinite alternate; }
+  .smoke { position: absolute; right: 100%; top: 0; width: 20px; height: 20px; background: rgba(200,200,200,0.2); border-radius: 50%; filter: blur(4px); animation: smokeRise 3s infinite; }
+  
+  @keyframes burn { from { box-shadow: 0 0 10px 2px #ff4500; } to { box-shadow: 0 0 20px 8px #ff4500; } }
+  @keyframes smokeRise { 0% { opacity: 0; transform: translate(0, 0) scale(1); } 50% { opacity: 0.6; } 100% { opacity: 0; transform: translate(-30px, -50px) scale(2); } }
+
   /* Глаз */
   .eye { width: 100px; height: 60px; background: #fff; border-radius: 50%; position: relative; animation: blink 3s infinite; }
   .eye::after { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 30px; height: 30px; background: #111; border-radius: 50%; }
@@ -166,13 +177,12 @@
 </div>
 
 <div class="stage" id="stage">
-  <!-- Слайд 1 -->
+  <!-- 1 -->
   <div class="slide active" id="slide-0">
     <div class="slide-text">Какую ночь подряд</div>
     <div class="card"><div class="eye"></div></div>
   </div>
-  
-  <!-- Слайд 2 -->
+  <!-- 2 -->
   <div class="slide" id="slide-1">
     <div class="slide-text">Я <span class="highlight">не буду спать</span></div>
     <div class="card">
@@ -186,6 +196,80 @@
         </div>
       </div>
       <div class="z-text">Z</div><div class="z-text">Z</div><div class="z-text">Z</div>
+    </div>
+  </div>
+  <!-- 3 -->
+  <div class="slide" id="slide-2">
+    <div class="slide-text">Четвёртый час, уже <span class="highlight">светло</span></div>
+    <div class="card">
+      <div style="width:80px;height:80px;background:#fff;border-radius:50%;box-shadow:0 0 60px 20px rgba(255,255,255,0.4);animation:floatPill 4s infinite;"></div>
+    </div>
+  </div>
+  <!-- 4 -->
+  <div class="slide" id="slide-3">
+    <div class="slide-text">Ибупрофен не снимет эту <span class="highlight">боль</span></div>
+    <div class="card">
+      <div class="pill-container">
+        <div class="pain-wave"></div>
+        <div class="pain-wave" style="animation-delay: 0.5s;"></div>
+        <div class="pain-wave" style="animation-delay: 1s;"></div>
+        <div class="pill"></div>
+      </div>
+    </div>
+  </div>
+  <!-- 5 -->
+  <div class="slide" id="slide-4">
+    <div class="slide-text">И я сна боюсь</div>
+    <div class="card"><div class="eye" style="transform: rotate(15deg); animation-duration: 1s;"></div></div>
+  </div>
+  <!-- 6 -->
+  <div class="slide" id="slide-5">
+    <div class="slide-text">В нём исчезнет вся сладкая печаль</div>
+    <div class="card">
+      <div style="width:100px;height:100px;border-radius:50%;background:radial-gradient(circle, #a78bfa, #4c1d95);filter:blur(10px);animation:pulseWave 2s infinite;"></div>
+    </div>
+  </div>
+  <!-- 7 -->
+  <div class="slide" id="slide-6">
+    <div class="slide-text">Мне заменит мой подъезд</div>
+    <div class="card">
+      <div style="width:100px;height:150px;border:2px solid #555;position:relative;"><div style="position:absolute;bottom:0;width:100%;height:80%;background:#222;"></div><div style="position:absolute;top:20px;left:20px;width:10px;height:10px;background:#facc15;border-radius:50%;"></div></div>
+    </div>
+  </div>
+  <!-- 8 -->
+  <div class="slide" id="slide-7">
+    <div class="slide-text">И крепкий сигаретный <span class="highlight">дым</span></div>
+    <div class="card">
+      <div class="cigarette">
+        <div class="smoke" style="animation-delay: 0s;"></div>
+        <div class="smoke" style="animation-delay: 0.5s; left:-20px;"></div>
+        <div class="smoke" style="animation-delay: 1s; left:-40px;"></div>
+      </div>
+    </div>
+  </div>
+  <!-- 9 -->
+  <div class="slide" id="slide-8">
+    <div class="slide-text">Какова цена свободы?</div>
+    <div class="card"><div style="font-size:60px; filter:drop-shadow(0 0 20px #facc15); animation:ring 1s infinite alternate;">🔗</div></div>
+  </div>
+  <!-- 10 -->
+  <div class="slide" id="slide-9">
+    <div class="slide-text">Это материнские слезы</div>
+    <div class="card"><div style="width:60px;height:80px;background:#3b82f6;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;filter:drop-shadow(0 0 15px #3b82f6);animation:floatPill 2s infinite;"></div></div>
+  </div>
+  <!-- 11 -->
+  <div class="slide" id="slide-10">
+    <div class="slide-text">Ведь я всё проспал</div>
+    <div class="card">
+      <div class="alarm-clock" style="animation:none; transform:rotate(20deg);">
+        <div class="alarm-bell left"></div>
+        <div class="alarm-bell right"></div>
+        <div class="clock-face">
+          <div class="hand hour" style="transform:translateX(-50%) rotate(120deg);"></div>
+          <div class="hand minute" style="transform:translateX(-50%) rotate(240deg);"></div>
+        </div>
+      </div>
+      <div style="position:absolute; bottom:30px; font-weight:900; font-size:24px; color:#facc15; text-shadow:0 0 10px #facc15;">08:25</div>
     </div>
   </div>
 </div>
@@ -202,8 +286,9 @@
 <audio id="audio" preload="metadata" src="./12.mp3"></audio>
 
 <script>
-  // Данные о том, когда переключать слайды (в секундах)
-  const times = [0, 5]; 
+  // Время переключения каждого слайда (в секундах)
+  // Сейчас стоят примерные значения, если захотите — поменяете цифры под бит песни
+  const times = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50]; 
 
   const audio = document.getElementById('audio');
   const playBtn = document.getElementById('playBtn');
@@ -213,36 +298,24 @@
 
   let currentSlide = 0;
 
-  // Кнопка Play
   playBtn.addEventListener('click', () => {
-    if (audio.paused) {
-      audio.play();
-    } else {
-      audio.pause();
-    }
+    if (audio.paused) audio.play();
+    else audio.pause();
   });
 
   audio.addEventListener('play', () => playBtn.textContent = '⏸');
   audio.addEventListener('pause', () => playBtn.textContent = '▶');
-  
-  audio.addEventListener('loadedmetadata', () => {
-    totalTimeEl.textContent = formatTime(audio.duration);
-  });
+  audio.addEventListener('loadedmetadata', () => totalTimeEl.textContent = formatTime(audio.duration));
 
-  // Следим за временем и переключаем слайды
   audio.addEventListener('timeupdate', () => {
     const t = audio.currentTime;
     
-    // Обновляем ползунок и время
     seek.value = audio.duration ? (t / audio.duration) * 100 : 0;
     currentTimeEl.textContent = formatTime(t);
 
-    // Логика переключения слайдов
     let newIndex = 0;
     for (let i = 0; i < times.length; i++) {
-      if (t >= times[i]) {
-        newIndex = i;
-      }
+      if (t >= times[i]) newIndex = i;
     }
 
     if (newIndex !== currentSlide) {
@@ -252,11 +325,8 @@
     }
   });
 
-  // Перемотка ползунком
   seek.addEventListener('input', () => {
-    if (audio.duration) {
-      audio.currentTime = (seek.value / 100) * audio.duration;
-    }
+    if (audio.duration) audio.currentTime = (seek.value / 100) * audio.duration;
   });
 
   function formatTime(sec) {
