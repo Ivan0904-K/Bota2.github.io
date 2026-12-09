@@ -10,7 +10,6 @@
   :root {
     --bg: #050505;
     --accent: #facc15;
-    --accent-glow: rgba(250, 204, 21, 0.3);
     --card-bg: #0f0f13;
     --card-border: #22222a;
   }
@@ -76,15 +75,16 @@
     font-size: 34px;
     font-weight: 800;
     text-align: center;
-    margin-bottom: 40px;
+    margin-bottom: 30px;
     line-height: 1.25;
-    text-shadow: 0 0 25px rgba(255, 255, 255, 0.1);
     padding: 0 20px;
     letter-spacing: -0.5px;
+    color: #fff;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.8);
   }
   .highlight {
-    color: var(--accent);
-    text-shadow: 0 0 30px var(--accent-glow);
+    color: #facc15;
+    text-shadow: 0 0 20px rgba(250, 204, 21, 0.5);
   }
 
   /* ИНТРО */
@@ -108,23 +108,129 @@
     letter-spacing: 3px;
     font-weight: 600;
   }
-  @keyframes breathe { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.02); opacity: 0.8; } }
 
-  /* КАРТОЧКА */
-  .card {
+  /* ================= iOS КАРТОЧКА ================= */
+  .ios-card {
     width: 90%;
-    max-width: 380px;
-    height: 280px;
-    background: radial-gradient(circle at center, #1a1a24 0%, var(--card-bg) 100%);
-    border: 1px solid var(--card-border);
-    border-radius: 32px;
+    max-width: 400px;
+    height: 320px;
+    background: #17171c;
+    border-radius: 28px;
+    border: 1px solid #333;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.05);
     position: relative;
     overflow: hidden;
-    box-shadow: 0 30px 60px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.05);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Верхняя панель карточки (Заголовок) */
+  .card-header {
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    z-index: 10;
+  }
+  .card-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #facc15;
     display: flex;
     align-items: center;
     justify-content: center;
   }
+  .card-icon svg { width: 20px; height: 20px; fill: #000; }
+  
+  .card-titles {
+    display: flex;
+    flex-direction: column;
+  }
+  .card-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+  }
+  .card-subtitle {
+    font-size: 12px;
+    color: #888;
+    font-weight: 500;
+  }
+  
+  .card-right-icon {
+    margin-left: auto;
+    opacity: 0.5;
+  }
+  .card-right-icon svg { width: 20px; height: 20px; fill: #fff; }
+
+  /* Плашка статуса */
+  .status-pill {
+    margin: 0 20px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 20px;
+    padding: 6px 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-start;
+    font-size: 12px;
+    font-weight: 600;
+    color: #ddd;
+    position: relative;
+    z-index: 10;
+  }
+  .status-pill::before {
+    content: ''; width: 8px; height: 8px; border-radius: 50%; background: #facc15;
+  }
+
+  /* Область иллюстрации */
+  .card-illustration {
+    flex: 1;
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  /* ================= ИЛЛЮСТРАЦИИ (SVG) ================= */
+  
+  /* 1. Дом */
+  .bg-house { position: absolute; inset: 0; background: linear-gradient(180deg, #2a2438 0%, #1a1423 100%); }
+  .stars { position: absolute; inset: 0; background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 30px 30px; opacity: 0.3; }
+  .house-scene { width: 100%; height: 100%; position: relative; z-index: 2; }
+  .rope { stroke-dasharray: 4 4; animation: dash 2s linear infinite; }
+  @keyframes dash { to { stroke-dashoffset: -16; } }
+  
+  .text-priyazan { position: absolute; top: 20px; right: 20px; font-size: 24px; font-weight: 900; color: #facc15; text-shadow: 0 0 15px rgba(250, 204, 21, 0.5); letter-spacing: 2px; }
+  .text-proch { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #fff; color: #000; font-size: 10px; font-weight: 700; padding: 4px 8px; border-radius: 8px; }
+
+  /* 2. Календарь */
+  .bg-calendar { position: absolute; inset: 0; background: linear-gradient(180deg, #131b2e 0%, #0a0f1c 100%); }
+  .calendar-scene { width: 100%; height: 100%; position: relative; z-index: 2; }
+  .float-cal { animation: floatCal 4s ease-in-out infinite; transform-origin: center; }
+  @keyframes floatCal { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-10px) rotate(2deg); } }
+
+  /* 3. Будильник (iOS стиль) */
+  .bg-clock { position: absolute; inset: 0; background: radial-gradient(circle at center, #1c1c24 0%, #0a0a0f 100%); }
+  .clock-scene { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; position: relative; z-index: 2; }
+  
+  /* 4. Таблетка (iOS стиль) */
+  .bg-pill { position: absolute; inset: 0; background: radial-gradient(circle at center, #241416 0%, #0f0a0a 100%); }
+  .pill-scene { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; position: relative; z-index: 2; }
+
+  /* 5. Глаз (iOS стиль) */
+  .bg-eye { position: absolute; inset: 0; background: radial-gradient(circle at center, #1a1a1a 0%, #050505 100%); }
+  .eye-scene { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; position: relative; z-index: 2; }
+
+  .z-text { position: absolute; color: #666; font-weight: 900; font-size: 24px; animation: floatZ 2.5s infinite; font-family: monospace;}
+  .z-text:nth-child(2) { animation-delay: 0.8s; font-size: 20px; }
+  .z-text:nth-child(3) { animation-delay: 1.6s; font-size: 16px; }
+  @keyframes floatZ { 0% { opacity: 0; transform: translate(0, 0) scale(0.5); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(30px, -50px) scale(1.3); } }
 
   /* ПЛЕЕР */
   .player-controls {
@@ -137,119 +243,16 @@
     gap: 20px;
     z-index: 10;
   }
-  
   button { 
     background: #fff; border: none; color: #000; font-size: 20px; cursor: pointer; 
     width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; 
-    transition: transform 0.2s, box-shadow 0.2s; flex-shrink: 0;
-    box-shadow: 0 0 20px rgba(255,255,255,0.1);
+    transition: transform 0.2s; flex-shrink: 0; box-shadow: 0 0 20px rgba(255,255,255,0.1);
   }
-  button:hover { transform: scale(1.05); box-shadow: 0 0 30px rgba(255,255,255,0.2); }
-  
+  button:hover { transform: scale(1.05); }
   .progress-wrap { flex: 1; display: flex; align-items: center; gap: 15px; font-size: 12px; color: #666; font-weight: 600; }
   input[type="range"] { flex: 1; -webkit-appearance: none; height: 4px; background: #222; border-radius: 2px; outline: none; cursor: pointer; }
-  input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #fff; cursor: pointer; box-shadow: 0 0 10px rgba(255,255,255,0.5); }
-
-  /* ================= УЛУЧШЕННЫЕ АНИМАЦИИ ================= */
-  
-  /* 1. Стильный глаз */
-  .eye { 
-    width: 120px; height: 70px; 
-    background: linear-gradient(180deg, #fff 0%, #ddd 100%);
-    border-radius: 50%; position: relative; 
-    box-shadow: inset 0 -10px 20px rgba(0,0,0,0.2), 0 10px 20px rgba(0,0,0,0.5);
-    animation: blink 4s infinite; 
-  }
-  .eye::before {
-    content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-    width: 45px; height: 45px; background: radial-gradient(circle at 30% 30%, #555, #000);
-    border-radius: 50%; box-shadow: 0 0 15px rgba(0,0,0,0.8);
-  }
-  .eye::after {
-    content: ''; position: absolute; top: 40%; left: 40%; transform: translate(-50%, -50%);
-    width: 12px; height: 12px; background: #fff; border-radius: 50%; filter: blur(1px);
-  }
-  @keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
-
-  /* 2. Будильник (Золотой) */
-  .alarm-clock { 
-    width: 130px; height: 130px; 
-    background: radial-gradient(circle at 30% 30%, #fff, #e0e0e0);
-    border-radius: 50%; position: relative; 
-    border: 8px solid #d4af37; 
-    box-shadow: 0 15px 30px rgba(0,0,0,0.6), inset 0 0 10px rgba(0,0,0,0.2); 
-    animation: ring 0.6s infinite alternate ease-in-out; 
-  }
-  .alarm-bell { position: absolute; top: -25px; width: 50px; height: 35px; background: linear-gradient(180deg, #fceabb, #d4af37); border-radius: 50% 50% 0 0; box-shadow: inset 0 5px 10px rgba(255,255,255,0.5); }
-  .alarm-bell.left { left: -15px; transform: rotate(-35deg); }
-  .alarm-bell.right { right: -15px; transform: rotate(35deg); }
-  .clock-face { position: absolute; inset: 0; border-radius: 50%; }
-  .hand { position: absolute; background: #222; bottom: 50%; left: 50%; transform-origin: bottom center; border-radius: 4px; }
-  .hand.hour { width: 6px; height: 30px; transform: translateX(-50%) rotate(45deg); }
-  .hand.minute { width: 4px; height: 45px; transform: translateX(-50%) rotate(180deg); }
-  .hand.second { width: 2px; height: 50px; background: #e74c3c; transform: translateX(-50%) rotate(0deg); animation: tick 60s linear infinite; }
-  .z-text { position: absolute; color: #666; font-weight: 900; font-size: 28px; right: 20px; top: 40px; animation: floatZ 2.5s infinite; text-shadow: 0 0 10px rgba(255,255,255,0.2); font-family: monospace;}
-  .z-text:nth-child(2) { right: -5px; top: 20px; animation-delay: 0.8s; font-size: 22px; }
-  .z-text:nth-child(3) { right: 30px; top: 0px; animation-delay: 1.6s; font-size: 16px; }
-
-  @keyframes ring { 0% { transform: rotate(-8deg); } 100% { transform: rotate(8deg); } }
-  @keyframes tick { from { transform: translateX(-50%) rotate(0deg); } to { transform: translateX(-50%) rotate(360deg); } }
-  @keyframes floatZ { 0% { opacity: 0; transform: translate(0, 0) scale(0.5); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(30px, -50px) scale(1.3); } }
-
-  /* 3. Таблетка (Глянцевая) */
-  .pill-container { position: relative; width: 160px; height: 160px; display: flex; align-items: center; justify-content: center; }
-  .pill { 
-    width: 110px; height: 45px; 
-    background: linear-gradient(to right, #fff 50%, #e74c3c 50%); 
-    border-radius: 25px; transform: rotate(-35deg); 
-    box-shadow: 0 15px 25px rgba(0,0,0,0.6), inset 0 5px 10px rgba(255,255,255,0.8), inset 0 -5px 10px rgba(0,0,0,0.2); 
-    animation: floatPill 3s ease-in-out infinite; 
-    position: relative; overflow: hidden;
-  }
-  .pill::after { content: ''; position: absolute; top: 2px; left: 10px; width: 80%; height: 5px; background: rgba(255,255,255,0.6); border-radius: 5px; filter: blur(2px); }
-  .pain-wave { position: absolute; border: 2px solid rgba(231, 76, 60, 0.4); border-radius: 50%; animation: pulseWave 2s infinite; }
-  @keyframes floatPill { 0%, 100% { transform: rotate(-35deg) translateY(0); } 50% { transform: rotate(-35deg) translateY(-12px); } }
-  @keyframes pulseWave { 0% { width: 50px; height: 50px; opacity: 1; } 100% { width: 180px; height: 180px; opacity: 0; } }
-
-  /* 4. Сигарета */
-  .cigarette { width: 140px; height: 18px; background: #fff; border-radius: 9px; position: relative; transform: rotate(-15deg); box-shadow: 0 15px 25px rgba(0,0,0,0.5); }
-  .cigarette::before { content: ''; position: absolute; right: 0; top: 0; width: 35%; height: 100%; background: linear-gradient(to right, #d4a373, #b08d57); border-radius: 0 9px 9px 0; border-left: 2px dashed #e0c3a8; }
-  .cigarette::after { content: ''; position: absolute; right: 100%; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; background: #ff4500; border-radius: 50%; box-shadow: 0 0 20px 8px rgba(255, 69, 0, 0.6); animation: burn 2s infinite alternate; }
-  .smoke { position: absolute; right: 100%; top: 0; width: 25px; height: 25px; background: rgba(200,200,200,0.15); border-radius: 50%; filter: blur(5px); animation: smokeRise 3.5s infinite; }
-  @keyframes burn { from { box-shadow: 0 0 10px 2px rgba(255, 69, 0, 0.4); } to { box-shadow: 0 0 25px 10px rgba(255, 69, 0, 0.8); } }
-  @keyframes smokeRise { 0% { opacity: 0; transform: translate(0, 0) scale(1); } 50% { opacity: 0.8; } 100% { opacity: 0; transform: translate(-40px, -60px) scale(2.5); } }
-
-  /* 5. Иконки-заглушки (вместо эмодзи) */
-  .icon-chain { width: 60px; height: 30px; border: 4px solid var(--accent); border-radius: 20px; position: relative; box-shadow: 0 0 20px var(--accent-glow); }
-  .icon-chain::after { content: ''; position: absolute; top: -8px; left: 40px; width: 30px; height: 30px; border: 4px solid var(--accent); border-radius: 50%; }
-  
-  .icon-tear { width: 60px; height: 80px; background: linear-gradient(180deg, #3b82f6, #1d4ed8); border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; box-shadow: 0 0 30px rgba(59, 130, 246, 0.5); animation: floatPill 3s infinite; }
-  
-  .icon-heart { width: 50px; height: 50px; background: #e74c3c; transform: rotate(45deg); position: relative; box-shadow: 0 0 25px rgba(231, 76, 60, 0.5); animation: pulseWave 2s infinite; }
-  .icon-heart::before, .icon-heart::after { content: ''; width: 50px; height: 50px; background: #e74c3c; border-radius: 50%; position: absolute; }
-  .icon-heart::before { top: -25px; left: 0; }
-  .icon-heart::after { top: 0; left: -25px; }
-
-  .icon-hourglass { width: 40px; height: 60px; border-top: 4px solid #fff; border-bottom: 4px solid #fff; position: relative; animation: ring 2s infinite alternate; }
-  .icon-hourglass::before, .icon-hourglass::after { content: ''; position: absolute; left: 0; width: 0; height: 0; border-left: 20px solid transparent; border-right: 20px solid transparent; }
-  .icon-hourglass::before { top: 0; border-top: 25px solid #fff; }
-  .icon-hourglass::after { bottom: 0; border-bottom: 25px solid #fff; }
-
-  .icon-question { font-size: 70px; font-weight: 900; color: var(--accent); text-shadow: 0 0 30px var(--accent-glow); animation: breathe 2s infinite; font-family: serif; }
-  
-  .icon-scale { width: 80px; height: 4px; background: #fff; position: relative; }
-  .icon-scale::before, .icon-scale::after { content: ''; position: absolute; top: 0; width: 2px; height: 40px; background: #fff; }
-  .icon-scale::before { left: 0; }
-  .icon-scale::after { right: 0; }
-
-  .icon-tv { width: 100px; height: 65px; background: #222; border: 3px solid #555; border-radius: 8px; position: relative; box-shadow: 0 0 20px rgba(255,255,255,0.05); }
-  .icon-tv::after { content: ''; position: absolute; bottom: -15px; left: 50%; transform: translateX(-50%); width: 40px; height: 15px; background: #555; border-radius: 0 0 5px 5px; }
-  
-  .icon-house { width: 80px; height: 60px; border: 3px solid #888; position: relative; margin-top: 20px; }
-  .icon-house::before { content: ''; position: absolute; top: -40px; left: -15px; width: 0; height: 0; border-left: 55px solid transparent; border-right: 55px solid transparent; border-bottom: 40px solid #888; }
-
-  .icon-calendar { width: 60px; height: 70px; border: 3px solid #555; border-radius: 8px; position: relative; }
-  .icon-calendar::before { content: ''; position: absolute; top: 15px; left: 0; width: 100%; height: 3px; background: #555; }
+  input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #fff; cursor: pointer; }
+  @keyframes breathe { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.02); opacity: 0.8; } }
 </style>
 </head>
 <body>
@@ -276,112 +279,261 @@
   const slidesData = [
     { time: 0, isIntro: true },
     
-    // 1-17
-    { time: 18, text: "Какую ночь подряд", anim: `<div class="eye"></div>` },
-    { time: 21, text: "Я <span class='highlight'>не буду спать</span>", anim: `
-      <div class="alarm-clock"><div class="alarm-bell left"></div><div class="alarm-bell right"></div><div class="clock-face"><div class="hand hour"></div><div class="hand minute"></div><div class="hand second"></div></div></div>
-      <div class="z-text">Z</div><div class="z-text">Z</div><div class="z-text">Z</div>
-    ` },
-    { time: 23, text: "Четвёртый час, уже <span class='highlight'>светло</span>", anim: `<div style="width:90px;height:90px;background:#fff;border-radius:50%;box-shadow:0 0 80px 30px rgba(255,255,255,0.3);animation:breathe 4s infinite;"></div>` },
-    { time: 25, text: "Ибупрофен не снимет эту <span class='highlight'>боль</span>", anim: `
-      <div class="pill-container"><div class="pain-wave"></div><div class="pain-wave" style="animation-delay: 0.6s;"></div><div class="pain-wave" style="animation-delay: 1.2s;"></div><div class="pill"></div></div>
-    ` },
-    { time: 27.8, text: "И я сна боюсь", anim: `<div class="eye" style="transform: rotate(15deg); animation-duration: 1.5s;"></div>` },
-    { time: 30, text: "В нём исчезнет вся сладкая печаль", anim: `<div style="width:120px;height:120px;border-radius:50%;background:radial-gradient(circle, #a78bfa, #4c1d95);filter:blur(15px);animation:pulseWave 3s infinite;"></div>` },
-    { time: 33.8, text: "Что я могу испытывать сейчас", anim: `<div style="font-size:80px; filter:drop-shadow(0 0 25px #facc15); animation:ring 3s infinite alternate;">💭</div>` },
-    { time: 37, text: "Тёплую постель", anim: `<div style="width:140px;height:70px;background:#333;border-radius:15px;position:relative;box-shadow:0 20px 30px rgba(0,0,0,0.6);"><div style="position:absolute;top:-25px;left:10px;width:50px;height:35px;background:#fff;border-radius:12px;box-shadow:inset 0 -5px 10px rgba(0,0,0,0.1);"></div></div>` },
-    { time: 39.5, text: "И беспамятство", anim: `<div style="width:120px;height:120px;border-radius:50%;background:#111;filter:blur(15px);box-shadow:0 0 50px rgba(0,0,0,1) inset;"></div>` },
+    { time: 18, text: "Какую ночь подряд", type: "eye" },
+    { time: 21, text: "Я <span class='highlight'>не буду спать</span>", type: "clock" },
+    { time: 23, text: "Четвёртый час, уже <span class='highlight'>светло</span>", type: "light" },
+    { time: 25, text: "Ибупрофен не снимет эту <span class='highlight'>боль</span>", type: "pill" },
+    { time: 27.8, text: "И я сна боюсь", type: "eye" },
+    { time: 30, text: "В нём исчезнет вся сладкая печаль", type: "dark" },
+    { time: 33.8, text: "Что я могу испытывать сейчас", type: "thought" },
+    { time: 37, text: "Тёплую постель", type: "bed" },
+    { time: 39.5, text: "И беспамятство", type: "dark" },
+    { time: 41.6, text: "Мне заменит мой подъезд", type: "entrance" },
+    { time: 43.2, text: "И крепкий сигаретный <span class='highlight'>дым</span>", type: "smoke" },
+    { time: 46.2, text: "То что меня ждёт", type: "hourglass" },
+    { time: 48.7, text: "Не даёт покоя", type: "lightning" },
+    { time: 50, text: "Как же тут забыться", type: "eye" },
+    { time: 52, text: "Если задаюсь вопросами", type: "question" },
+    
+    { time: 55, text: "Какова цена свободы?", type: "chain" },
+    { time: 57.8, text: "Это материнские слезы", type: "tear" },
+    { time: 60, text: "И цена моего обмана", type: "mask" },
+    { time: 61.5, text: "Полное разочарование", type: "void" },
+    { time: 64.8, text: "Я боюсь вас всех обидеть", type: "heart" },
+    { time: 67, text: "Но уже иначе не выйдет", type: "dashed" },
+    { time: 68.7, text: "Ведь я всё <span class='highlight'>проспал</span>", type: "clock_slept" },
+    { time: 70.8, text: "Я просто всё <span class='highlight'>проспал</span>", type: "calendar" },
+    
+    { time: 76, text: "В родительском гнезде", type: "house" },
+    { time: 78.8, text: "Больше места нет", type: "door" },
+    { time: 80, text: "Но я к нему привязан", type: "house_rope" },
+    
+    { time: 83, text: "Не решаясь ничего менять", type: "dark" },
+    { time: 86, text: "А где-то в пять утра", type: "time5" },
+    { time: 89, text: "Просмотр спорт-каналов", type: "tv" },
+    { time: 92, text: "Возвращает времена", type: "rewind" },
+    { time: 95, text: "Когда все было просто для меня", type: "light" },
+    { time: 98, text: "Как будто целый год", type: "calendar" },
+    { time: 101, text: "Кто-то хочет мне", type: "eye" },
+    { time: 104, text: "Что-то важное сказать", type: "thought" },
+    { time: 107, text: "А мне следует извлечь урок", type: "book" },
+    { time: 110, text: "Как бы сейчас понять", type: "question" },
+    { time: 113, text: "Благо или вред", type: "scale" },
+    { time: 116, text: "Лишние часы", type: "clock" },
+    { time: 119, text: "Что я могу спросить себя", type: "thought" },
+    
+    { time: 122, text: "Какова цена свободы?", type: "chain" },
+    { time: 125, text: "Это материнские слезы", type: "tear" },
+    { time: 128, text: "И цена моего обмана", type: "mask" },
+    { time: 131, text: "Полное разочарование", type: "void" },
+    { time: 134, text: "Я боюсь вас всех обидеть", type: "heart" },
+    { time: 137, text: "Но уже иначе не выйдет", type: "dashed" },
+    { time: 140, text: "Ведь я всё <span class='highlight'>проспал</span>", type: "clock_slept" },
+    { time: 143, text: "Я просто всё <span class='highlight'>проспал</span>", type: "calendar" },
 
-    { time: 41.6, text: "Мне заменит мой подъезд", anim: `<div style="width:110px;height:160px;border:3px solid #444;position:relative;border-radius:5px;background:#0a0a0a;"><div style="position:absolute;bottom:0;width:100%;height:80%;background:#1a1a1a;border-top:3px solid #444;"></div><div style="position:absolute;top:25px;left:25px;width:12px;height:12px;background:#facc15;border-radius:50%;box-shadow:0 0 20px #facc15;"></div></div>` },
-    { time: 43.2, text: "И крепкий сигаретный <span class='highlight'>дым</span>", anim: `
-      <div class="cigarette"><div class="smoke" style="animation-delay: 0s;"></div><div class="smoke" style="animation-delay: 0.6s; left:-25px;"></div><div class="smoke" style="animation-delay: 1.2s; left:-50px;"></div></div>
-    ` },
-    { time: 46.2, text: "То что меня ждёт", anim: `<div class="icon-hourglass"></div>` },
-    { time: 48.7, text: "Не даёт покоя", anim: `<div style="font-size:70px; color:#facc15; filter:drop-shadow(0 0 20px #facc15); animation:ring 0.5s infinite alternate;">⚡</div>` },
-    { time: 50, text: "Как же тут забыться", anim: `<div class="eye" style="animation-duration: 2s; opacity: 0.7;"></div>` },
-    { time: 52, text: "Если задаюсь вопросами", anim: `<div class="icon-question">?</div>` },
-    
-    { time: 55, text: "Какова цена свободы?", anim: `<div class="icon-chain"></div>` },
-    
-    // ОБНОВЛЕННЫЕ ТАЙМИНГИ 18-27
-    { time: 57.8, text: "Это материнские слезы", anim: `<div class="icon-tear"></div>` },
-    { time: 60, text: "И цена моего обмана", anim: `<div style="font-size:70px; filter:grayscale(1) drop-shadow(0 0 20px #fff);">🎭</div>` },
-    { time: 61.5, text: "Полное разочарование", anim: `<div style="width:120px;height:120px;background:#000;border-radius:50%;border:4px solid #333;box-shadow:inset 0 0 30px #000;"></div>` },
-    { time: 64.8, text: "Я боюсь вас всех обидеть", anim: `<div class="icon-heart"></div>` },
-    { time: 67, text: "Но уже иначе не выйдет", anim: `<div style="width:100px;height:100px;border:5px dashed #facc15;border-radius:50%;animation:tick 15s linear infinite;"></div>` },
-    { time: 68.7, text: "Ведь я всё <span class='highlight'>проспал</span>", anim: `
-      <div class="alarm-clock" style="animation:none; transform:rotate(20deg); opacity:0.8;">
-        <div class="alarm-bell left"></div><div class="alarm-bell right"></div>
-        <div class="clock-face"><div class="hand hour" style="transform:translateX(-50%) rotate(120deg);"></div><div class="hand minute" style="transform:translateX(-50%) rotate(240deg);"></div></div>
-      </div>
-      <div style="position:absolute; bottom:30px; font-weight:900; font-size:32px; color:#facc15; text-shadow:0 0 20px #facc15; font-family:monospace;">08:25</div>
-    ` },
-    { time: 70.8, text: "Я просто всё проспал", anim: `
-      <div class="alarm-clock" style="animation:none; transform:rotate(20deg); opacity:0.5;">
-        <div class="alarm-bell left"></div><div class="alarm-bell right"></div>
-        <div class="clock-face"><div class="hand hour" style="transform:translateX(-50%) rotate(120deg);"></div><div class="hand minute" style="transform:translateX(-50%) rotate(240deg);"></div></div>
-      </div>
-      <div style="position:absolute; bottom:30px; font-weight:900; font-size:32px; color:#facc15; text-shadow:0 0 20px #facc15; font-family:monospace;">08:25</div>
-    ` },
-    
-    // 25-27
-    { time: 76, text: "В родительском гнезде", anim: `<div class="icon-house"></div>` },
-    { time: 78.8, text: "Больше места нет", anim: `<div style="font-size:70px; color:#666; filter:drop-shadow(0 0 10px #000);">🚪</div>` },
-    { time: 80, text: "Но я к нему привязан", anim: `<div style="font-size:70px; filter:drop-shadow(0 0 20px #555);">🪢</div>` },
-    
-    // ОСТАЛЬНОЕ (ПРИМЕРНО, если надо — скинете)
-    { time: 83, text: "Не решаясь ничего менять", anim: `<div style="width:120px;height:120px;border-radius:50%;background:#151515;box-shadow: inset 0 0 40px #000; animation:pulseWave 3s infinite;"></div>` },
-    { time: 86, text: "А где-то в пять утра", anim: `<div style="font-size:60px; color:#fff; text-shadow:0 0 30px #fff; font-family:monospace; font-weight:900;">05:00</div>` },
-    { time: 89, text: "Просмотр спорт-каналов", anim: `<div class="icon-tv"></div>` },
-    { time: 92, text: "Возвращает времена", anim: `<div style="font-size:60px; color:#3b82f6; filter:drop-shadow(0 0 20px #3b82f6);">⏪</div>` },
-    { time: 95, text: "Когда все было просто для меня", anim: `<div style="width:80px;height:80px;background:#fff;border-radius:50%;box-shadow:0 0 50px 10px rgba(255,255,255,0.4);"></div>` },
-    { time: 98, text: "Как будто целый год", anim: `<div class="icon-calendar"></div>` },
-    { time: 101, text: "Кто-то хочет мне", anim: `<div class="eye" style="transform:scaleX(-1);"></div>` },
-    { time: 104, text: "Что-то важное сказать", anim: `<div style="font-size:70px; filter:drop-shadow(0 0 20px #fff);">🗣️</div>` },
-    { time: 107, text: "А мне следует извлечь урок", anim: `<div style="font-size:70px; filter:drop-shadow(0 0 20px #facc15);">📖</div>` },
-    { time: 110, text: "Как бы сейчас понять", anim: `<div class="icon-question">?</div>` },
-    { time: 113, text: "Благо или вред", anim: `<div class="icon-scale"></div>` },
-    { time: 116, text: "Лишние часы", anim: `<div class="alarm-clock" style="animation-duration: 0.3s;"><div class="clock-face"><div class="hand hour"></div><div class="hand minute"></div><div class="hand second"></div></div></div>` },
-    { time: 119, text: "Что я могу спросить себя", anim: `<div style="font-size:70px; filter:drop-shadow(0 0 20px #a78bfa);">🤔</div>` },
-    
-    { time: 122, text: "Какова цена свободы?", anim: `<div class="icon-chain"></div>` },
-    { time: 125, text: "Это материнские слезы", anim: `<div class="icon-tear"></div>` },
-    { time: 128, text: "И цена моего обмана", anim: `<div style="font-size:70px; filter:grayscale(1) drop-shadow(0 0 20px #fff);">🎭</div>` },
-    { time: 131, text: "Полное разочарование", anim: `<div style="width:120px;height:120px;background:#000;border-radius:50%;border:4px solid #333;box-shadow:inset 0 0 30px #000;"></div>` },
-    { time: 134, text: "Я боюсь вас всех обидеть", anim: `<div class="icon-heart"></div>` },
-    { time: 137, text: "Но уже иначе не выйдет", anim: `<div style="width:100px;height:100px;border:5px dashed #facc15;border-radius:50%;animation:tick 15s linear infinite;"></div>` },
-    { time: 140, text: "Ведь я всё <span class='highlight'>проспал</span>", anim: `
-      <div class="alarm-clock" style="animation:none; transform:rotate(20deg); opacity:0.8;">
-        <div class="alarm-bell left"></div><div class="alarm-bell right"></div>
-        <div class="clock-face"><div class="hand hour" style="transform:translateX(-50%) rotate(120deg);"></div><div class="hand minute" style="transform:translateX(-50%) rotate(240deg);"></div></div>
-      </div>
-      <div style="position:absolute; bottom:30px; font-weight:900; font-size:32px; color:#facc15; text-shadow:0 0 20px #facc15; font-family:monospace;">08:25</div>
-    ` },
-    { time: 143, text: "Я просто всё проспал", anim: `
-      <div class="alarm-clock" style="animation:none; transform:rotate(20deg); opacity:0.5;">
-        <div class="alarm-bell left"></div><div class="alarm-bell right"></div>
-        <div class="clock-face"><div class="hand hour" style="transform:translateX(-50%) rotate(120deg);"></div><div class="hand minute" style="transform:translateX(-50%) rotate(240deg);"></div></div>
-      </div>
-      <div style="position:absolute; bottom:30px; font-weight:900; font-size:32px; color:#facc15; text-shadow:0 0 20px #facc15; font-family:monospace;">08:25</div>
-    ` },
-
-    { time: 147, text: "Я <span class='highlight'>не буду спать</span>", anim: `<div class="eye"></div>` },
-    { time: 150, text: "Я <span class='highlight'>не буду спать</span>", anim: `<div class="eye" style="transform:rotate(8deg);"></div>` },
-    { time: 153, text: "Я <span class='highlight'>не буду спать</span>", anim: `<div class="eye" style="transform:rotate(-8deg);"></div>` },
-    { time: 156, text: "Сегодня я не буду спать", anim: `<div class="alarm-clock"><div class="alarm-bell left"></div><div class="alarm-bell right"></div><div class="clock-face"><div class="hand hour"></div><div class="hand minute"></div><div class="hand second"></div></div></div>` },
-    { time: 159, text: "Я <span class='highlight'>не буду спать</span>", anim: `<div class="eye"></div>` },
-    { time: 162, text: "Я <span class='highlight'>не буду спать</span>", anim: `<div class="eye" style="transform:rotate(8deg);"></div>` },
-    { time: 165, text: "Я <span class='highlight'>не буду спать</span>", anim: `<div class="eye" style="transform:rotate(-8deg);"></div>` },
-    { time: 168, text: "Ведь я не знаю как", anim: `<div class="icon-question">?</div>` },
-    { time: 171, text: "Я <span class='highlight'>не буду спать</span>", anim: `<div class="eye"></div>` },
-    { time: 174, text: "Я <span class='highlight'>не буду спать</span>", anim: `<div class="eye" style="transform:rotate(8deg);"></div>` },
-    { time: 177, text: "Я <span class='highlight'>не буду спать</span>", anim: `<div class="eye" style="transform:rotate(-8deg);"></div>` },
-    { time: 180, text: "Сегодня я не буду спать", anim: `<div class="alarm-clock"><div class="alarm-bell left"></div><div class="alarm-bell right"></div><div class="clock-face"><div class="hand hour"></div><div class="hand minute"></div><div class="hand second"></div></div></div>` },
-    { time: 183, text: "Я <span class='highlight'>не буду спать</span>", anim: `<div class="eye"></div>` },
-    { time: 186, text: "Я <span class='highlight'>не буду спать</span>", anim: `<div class="eye" style="transform:rotate(8deg);"></div>` },
-    { time: 189, text: "Я <span class='highlight'>не буду спать</span>", anim: `<div class="eye" style="transform:rotate(-8deg);"></div>` },
-    { time: 192, text: "Ведь я не знаю как", anim: `<div class="icon-question">?</div>` }
+    { time: 147, text: "Я <span class='highlight'>не буду спать</span>", type: "eye" },
+    { time: 150, text: "Я <span class='highlight'>не буду спать</span>", type: "eye" },
+    { time: 153, text: "Я <span class='highlight'>не буду спать</span>", type: "eye" },
+    { time: 156, text: "Сегодня я не буду спать", type: "clock" },
+    { time: 159, text: "Я <span class='highlight'>не буду спать</span>", type: "eye" },
+    { time: 162, text: "Я <span class='highlight'>не буду спать</span>", type: "eye" },
+    { time: 165, text: "Я <span class='highlight'>не буду спать</span>", type: "eye" },
+    { time: 168, text: "Ведь я не знаю как", type: "question" },
+    { time: 171, text: "Я <span class='highlight'>не буду спать</span>", type: "eye" },
+    { time: 174, text: "Я <span class='highlight'>не буду спать</span>", type: "eye" },
+    { time: 177, text: "Я <span class='highlight'>не буду спать</span>", type: "eye" },
+    { time: 180, text: "Сегодня я не буду спать", type: "clock" },
+    { time: 183, text: "Я <span class='highlight'>не буду спать</span>", type: "eye" },
+    { time: 186, text: "Я <span class='highlight'>не буду спать</span>", type: "eye" },
+    { time: 189, text: "Я <span class='highlight'>не буду спать</span>", type: "eye" },
+    { time: 192, text: "Ведь я не знаю как", type: "question" }
   ];
+
+  // Шаблоны карточек
+  const templates = {
+    eye: `
+      <div class="bg-eye">
+        <div class="eye-scene">
+          <svg width="120" height="80" viewBox="0 0 120 80">
+            <defs>
+              <linearGradient id="eyegrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fff"/>
+                <stop offset="100%" stop-color="#ddd"/>
+              </linearGradient>
+            </defs>
+            <path d="M10,40 Q60,0 110,40 Q60,80 10,40 Z" fill="url(#eyegrad)" />
+            <circle cx="60" cy="40" r="22" fill="#111" />
+            <circle cx="52" cy="32" r="6" fill="#fff" opacity="0.8" />
+          </svg>
+        </div>
+      </div>`,
+    
+    clock: `
+      <div class="bg-clock">
+        <div class="clock-scene">
+          <div style="position:relative; width:120px; height:120px; border-radius:50%; border:6px solid #d4af37; background:#fff; box-shadow:0 10px 30px rgba(0,0,0,0.5); animation:ring 0.5s infinite alternate;">
+            <div style="position:absolute; top:-20px; left:-10px; width:40px; height:30px; background:#d4af37; border-radius:50% 50% 0 0;"></div>
+            <div style="position:absolute; top:-20px; right:-10px; width:40px; height:30px; background:#d4af37; border-radius:50% 50% 0 0;"></div>
+            <div style="position:absolute; bottom:50%; left:50%; width:4px; height:35px; background:#333; transform-origin:bottom; transform:translateX(-50%) rotate(45deg);"></div>
+            <div style="position:absolute; bottom:50%; left:50%; width:3px; height:45px; background:#333; transform-origin:bottom; transform:translateX(-50%) rotate(180deg);"></div>
+            <div style="position:absolute; bottom:50%; left:50%; width:2px; height:50px; background:#e74c3c; transform-origin:bottom; transform:translateX(-50%); animation:tick 60s linear infinite;"></div>
+          </div>
+          <div class="z-text" style="top:10px; right:20px;">Z</div>
+          <div class="z-text" style="top:30px; right:0px;">Z</div>
+          <div class="z-text" style="top:50px; right:30px;">Z</div>
+        </div>
+      </div>`,
+
+    clock_slept: `
+      <div class="bg-clock">
+        <div class="clock-scene">
+          <div style="position:relative; width:120px; height:120px; border-radius:50%; border:6px solid #555; background:#222; box-shadow:inset 0 0 20px #000;">
+            <div style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); font-family:monospace; font-size:24px; color:#facc15; font-weight:bold;">08:25</div>
+          </div>
+        </div>
+      </div>`,
+
+    pill: `
+      <div class="bg-pill">
+        <div class="pill-scene">
+          <div style="position:relative;">
+            <div style="width:100px; height:40px; background:linear-gradient(to right, #fff 50%, #e74c3c 50%); border-radius:20px; transform:rotate(-30deg); box-shadow:0 15px 25px rgba(0,0,0,0.6);"></div>
+            <div style="position:absolute; inset:-30px; border:2px solid rgba(231,76,60,0.3); border-radius:50%; animation:pulseWave 2s infinite;"></div>
+          </div>
+        </div>
+      </div>`,
+
+    light: `
+      <div style="background:radial-gradient(circle at center, #333 0%, #000 100%); width:100%; height:100%; display:flex; justify-content:center; align-items:center;">
+        <div style="width:80px; height:80px; background:#fff; border-radius:50%; box-shadow:0 0 60px 30px rgba(255,255,255,0.4);"></div>
+      </div>`,
+
+    dark: `
+      <div style="background:radial-gradient(circle at center, #151515 0%, #000 100%); width:100%; height:100%; display:flex; justify-content:center; align-items:center;">
+        <div style="width:100px; height:100px; background:#000; border-radius:50%; filter:blur(10px); box-shadow:0 0 40px #000;"></div>
+      </div>`,
+
+    thought: `
+      <div style="background:linear-gradient(180deg, #1a1a24, #0f0f13); width:100%; height:100%; display:flex; justify-content:center; align-items:center; font-size:60px;">
+        💭
+      </div>`,
+
+    bed: `
+      <div style="background:#111; width:100%; height:100%; display:flex; justify-content:center; align-items:center;">
+        <div style="width:140px; height:70px; background:#333; border-radius:12px; position:relative;">
+          <div style="position:absolute; top:-20px; left:10px; width:50px; height:30px; background:#fff; border-radius:10px;"></div>
+        </div>
+      </div>`,
+
+    entrance: `
+      <div style="background:linear-gradient(180deg, #111, #222); width:100%; height:100%; display:flex; justify-content:center; align-items:flex-end;">
+        <div style="width:100px; height:150px; border:2px solid #444; border-bottom:none; position:relative; background:#0a0a0a;">
+          <div style="position:absolute; top:20px; left:15px; width:10px; height:10px; background:#facc15; border-radius:50%; box-shadow:0 0 10px #facc15;"></div>
+        </div>
+      </div>`,
+
+    smoke: `
+      <div style="background:#111; width:100%; height:100%; display:flex; justify-content:center; align-items:center;">
+        <div style="width:120px; height:14px; background:#fff; border-radius:7px; position:relative; transform:rotate(-10deg);">
+          <div style="position:absolute; right:0; top:0; width:30%; height:100%; background:#b08d57; border-radius:0 7px 7px 0;"></div>
+          <div style="position:absolute; right:100%; top:0; width:15px; height:15px; background:#ff4500; border-radius:50%; box-shadow:0 0 15px 5px #ff4500;"></div>
+          <div style="position:absolute; right:110%; top:-20px; width:20px; height:20px; background:rgba(200,200,200,0.2); border-radius:50%; filter:blur(4px); animation:smokeRise 2s infinite;"></div>
+        </div>
+      </div>`,
+
+    hourglass: `
+      <div style="background:#111; width:100%; height:100%; display:flex; justify-content:center; align-items:center;">
+        <div style="width:30px; height:50px; border-top:3px solid #fff; border-bottom:3px solid #fff; position:relative;"></div>
+      </div>`,
+
+    lightning: `
+      <div style="background:#111; width:100%; height:100%; display:flex; justify-content:center; align-items:center; font-size:60px; color:#facc15; filter:drop-shadow(0 0 20px #facc15);">⚡</div>`,
+
+    question: `
+      <div style="background:#111; width:100%; height:100%; display:flex; justify-content:center; align-items:center; font-size:80px; color:#facc15; font-family:serif; animation:pulseWave 2s infinite;">?</div>`,
+
+    chain: `
+      <div style="background:#111; width:100%; height:100%; display:flex; justify-content:center; align-items:center;">
+        <div style="width:60px; height:30px; border:4px solid #facc15; border-radius:20px; position:relative;">
+          <div style="position:absolute; top:-8px; left:40px; width:30px; height:30px; border:4px solid #facc15; border-radius:50%;"></div>
+        </div>
+      </div>`,
+
+    tear: `
+      <div style="background:#0a1128; width:100%; height:100%; display:flex; justify-content:center; align-items:center;">
+        <div style="width:60px; height:80px; background:linear-gradient(180deg, #3b82f6, #1d4ed8); border-radius:50% 50% 50% 50% / 60% 60% 40% 40%; box-shadow:0 0 30px rgba(59,130,246,0.5);"></div>
+      </div>`,
+
+    mask: `
+      <div style="background:#111; width:100%; height:100%; display:flex; justify-content:center; align-items:center; font-size:60px; filter:grayscale(1);">🎭</div>`,
+
+    void: `
+      <div style="background:#000; width:100%; height:100%; display:flex; justify-content:center; align-items:center;">
+        <div style="width:80px; height:80px; border-radius:50%; border:2px solid #333; box-shadow:inset 0 0 30px #000;"></div>
+      </div>`,
+
+    heart: `
+      <div style="background:#1a0a0a; width:100%; height:100%; display:flex; justify-content:center; align-items:center;">
+        <div style="width:50px; height:50px; background:#e74c3c; transform:rotate(45deg); position:relative; box-shadow:0 0 30px rgba(231,76,60,0.5);">
+          <div style="position:absolute; top:-25px; left:0; width:50px; height:50px; background:#e74c3c; border-radius:50%;"></div>
+          <div style="position:absolute; top:0; left:-25px; width:50px; height:50px; background:#e74c3c; border-radius:50%;"></div>
+        </div>
+      </div>`,
+
+    dashed: `
+      <div style="background:#111; width:100%; height:100%; display:flex; justify-content:center; align-items:center;">
+        <div style="width:80px; height:80px; border:4px dashed #facc15; border-radius:50%;"></div>
+      </div>`,
+
+    house: `
+      <div class="bg-house">
+        <div class="stars"></div>
+        <div class="card-header" style="position:absolute; top:0; left:0; width:100%; z-index:10;">
+          <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></div>
+          <div class="card-titles"><div class="card-title">Дом</div><div class="card-subtitle">не отпускает</div></div>
+        </div>
+        <div class="status-pill" style="position:absolute; top:60px; left:20px; z-index:10;">натяжение: 37 кг</div>
+        <div class="house-scene">
+          <svg viewBox="0 0 400 200" style="width:100%; height:100%; position:absolute; bottom:0;">
+            <!-- Дом -->
+            <rect x="50" y="100" width="120" height="80" fill="#8c7660" />
+            <polygon points="40,100 110,50 180,100" fill="#a03c2c" />
+            <rect x="60" y="130" width="30" height="30" fill="#facc15" opacity="0.8" />
+            <rect x="130" y="130" width="30" height="50" fill="#3a2e26" />
+            <rect x="100" y="40" width="20" height="30" fill="#4a3e36" />
+            <!-- Дым -->
+            <circle cx="110" cy="30" r="5" fill="#888" opacity="0.3" />
+            <circle cx="115" cy="20" r="8" fill="#888" opacity="0.2" />
+            <!-- Веревка -->
+            <path d="M 170 150 Q 220 170 260 150" stroke="#facc15" stroke-width="3" fill="none" class="rope" />
+            <!-- Чемодан -->
+            <rect x="260" y="110" width="60" height="80" rx="10" fill="#c9a96e" />
+            <rect x="270" y="90" width="40" height="20" rx="5" fill="none" stroke="#333" stroke-width="4" />
+            <circle cx="275" cy="190" r="8" fill="#222" />
+            <circle cx="305" cy="190" r="8" fill="#222" />
+            <text x="290" y="155" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold" background="#fff">прочь</text>
+          </svg>
+          <div class="text-priyazan">ПРИВЯЗАН</div>
+        </div>
+      </div>`,
+
+    calendar: `
+      <div class="bg-calendar">
+        <div class="card-header" style="position:absolute; top:0; left:0; width:100%; z-index:10;">
+          <div class="card-icon" style="background:#a78bfa;"><svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg></div>
+          <div class="card-titles"><div class="card-title">Календарь</div><div class="card-subtitle">пока ты спал</div></div>
+        </div>
+        <div class="status-pill" style="position:absolute; top:60px; left:20px; z-index:10;">пропущено: 11 дн.</div>
+        <div class="calendar-scene">
+          <div class="float-cal" style="position:absolute; width:160px; height:200px; background:#fff; border-radius:12px; top:70px; left:50%; margin-left:-80px; transform:rotate(-5deg); box-shadow:0 20px 40px rgba(0,0,0,0.5); display:flex; flex-direction:column; align-items:center; justify-content:center; color:#000;">
+            <span style="font-size:12px; font-weight:600; color:#666; margin-bottom:10px;">2026</span>
+            <span style="font-size:80px; font-weight:900; line-height:1;">19</span>
+            <span style="font-size:14px; font-weight:700; margin-top:10px;">НОЯБРЯ</span>
+            <div style="position:absolute; bottom:0; width:100%; height:40px; background:#e2e8f0; border-radius:0 0 12px 12px;"></div>
+          </div>
+        </div>
+      </div>`
+  };
 
   const audio = document.getElementById('audio');
   const stage = document.getElementById('stage');
@@ -404,12 +556,40 @@
       el.innerHTML = `
         <div class="slide-text">Я не буду<br>спать</div>
         <div class="subtitle">АВТОСПОРТ</div>
-        <div class="card"><div class="eye" style="animation-duration: 6s;"></div></div>
+        <div style="width:100%; display:flex; justify-content:center;">
+           ${templates['eye']}
+        </div>
       `;
     } else {
+      // Если есть шаблон, используем его
+      let content = templates[slide.type] || templates['eye']; 
+      
+      // Для карточек, где уже есть шапка (house, calendar), мы не добавляем стандартную шапку
+      let needsWrapper = !['house', 'calendar'].includes(slide.type);
+
+      let cardHtml = '';
+      if (needsWrapper) {
+        cardHtml = `
+          <div class="ios-card">
+            <div class="card-header">
+              <div class="card-icon" style="background:#fff; color:#000;">🎵</div>
+              <div class="card-titles">
+                <div class="card-title">Плеер</div>
+                <div class="card-subtitle">воспроизведение</div>
+              </div>
+            </div>
+            <div class="card-illustration">
+              ${content}
+            </div>
+          </div>
+        `;
+      } else {
+        cardHtml = `<div class="ios-card" style="background:transparent; border:none; box-shadow:none;">${content}</div>`;
+      }
+
       el.innerHTML = `
         <div class="slide-text">${slide.text}</div>
-        <div class="card">${slide.anim}</div>
+        ${cardHtml}
       `;
     }
     
