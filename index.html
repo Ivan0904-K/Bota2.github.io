@@ -22,6 +22,9 @@
     display: flex;
     flex-direction: column;
     overflow: hidden;
+    /* Запрещаем выделение текста на мобильных */
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
   }
 
   .top-bar {
@@ -66,7 +69,6 @@
     transform: translateY(0) scale(1);
   }
 
-  /* ТЕКСТ */
   .slide-text {
     font-size: 32px;
     font-weight: 800;
@@ -74,13 +76,13 @@
     margin-bottom: 40px;
     line-height: 1.3;
     text-shadow: 0 0 20px rgba(250, 204, 21, 0.4);
+    padding: 0 20px;
   }
   .highlight {
     color: var(--accent);
     text-shadow: 0 0 30px rgba(250, 204, 21, 0.8);
   }
 
-  /* СПЕЦИАЛЬНЫЙ СЛАЙД-ИНТРО */
   .intro-slide .slide-text {
     font-size: 48px;
     line-height: 1.2;
@@ -98,7 +100,8 @@
   }
 
   .card {
-    width: 360px;
+    width: 90%; /* Адаптив под телефон */
+    max-width: 360px;
     height: 260px;
     background: var(--card-bg);
     border: 1px solid var(--card-border);
@@ -122,11 +125,16 @@
     z-index: 10;
   }
   
-  button { background: transparent; border: none; color: #fff; font-size: 24px; cursor: pointer; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; transition: transform 0.2s; }
+  button { 
+    background: transparent; border: none; color: #fff; font-size: 24px; cursor: pointer; 
+    width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; 
+    transition: transform 0.2s; flex-shrink: 0;
+  }
   button:hover { transform: scale(1.1); }
+  
   .progress-wrap { flex: 1; display: flex; align-items: center; gap: 10px; font-size: 12px; color: #888; }
   input[type="range"] { flex: 1; -webkit-appearance: none; height: 4px; background: #333; border-radius: 2px; outline: none; cursor: pointer; }
-  input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%; background: #fff; cursor: pointer; }
+  input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: #fff; cursor: pointer; }
 
   /* ================= АНИМАЦИИ ================= */
   .alarm-clock { width: 140px; height: 140px; background: #f5f5f5; border-radius: 50%; position: relative; border: 10px solid #b08d57; box-shadow: 0 10px 20px rgba(0,0,0,0.5); animation: ring 0.5s infinite alternate; }
@@ -182,14 +190,13 @@
   </div>
 </div>
 
-<audio id="audio" preload="metadata" src="./12.mp3"></audio>
+<!-- Добавлено playsinline для iOS -->
+<audio id="audio" preload="metadata" playsinline webkit-playsinline src="./12.mp3"></audio>
 
 <script>
   const slidesData = [
-    // 0. ЗАСТАВКА (0 - 18 сек)
     { time: 0, isIntro: true },
     
-    // КУПЛЕТ 1 (с 18 сек)
     { time: 18, text: "Какую ночь подряд", anim: `<div class="eye"></div>` },
     { time: 21, text: "Я <span class='highlight'>не буду спать</span>", anim: `
       <div class="alarm-clock"><div class="alarm-bell left"></div><div class="alarm-bell right"></div><div class="clock-face"><div class="hand hour"></div><div class="hand minute"></div><div class="hand second"></div></div></div>
@@ -199,9 +206,12 @@
     { time: 25, text: "Ибупрофен не снимет эту <span class='highlight'>боль</span>", anim: `
       <div class="pill-container"><div class="pain-wave"></div><div class="pain-wave" style="animation-delay: 0.5s;"></div><div class="pain-wave" style="animation-delay: 1s;"></div><div class="pill"></div></div>
     ` },
-    { time: 27.5, text: "И я сна боюсь", anim: `<div class="eye" style="transform: rotate(15deg); animation-duration: 1s;"></div>` },
+    // ИСПРАВЛЕНО ЗДЕСЬ
+    { time: 27.8, text: "И я сна боюсь", anim: `<div class="eye" style="transform: rotate(15deg); animation-duration: 1s;"></div>` },
     { time: 30, text: "В нём исчезнет вся сладкая печаль", anim: `<div style="width:100px;height:100px;border-radius:50%;background:radial-gradient(circle, #a78bfa, #4c1d95);filter:blur(10px);animation:pulseWave 2s infinite;"></div>` },
-    { time: 32.5, text: "Что я могу испытывать сейчас", anim: `<div style="font-size:50px; filter:drop-shadow(0 0 20px #facc15);">💭</div>` },
+    { time: 32.1, text: "Что я могу испытывать сейчас", anim: `<div style="font-size:50px; filter:drop-shadow(0 0 20px #facc15);">💭</div>` },
+    
+    // ... дальше по аналогии ...
     { time: 35, text: "Тёплую постель", anim: `<div style="width:120px;height:60px;background:#333;border-radius:10px;position:relative;"><div style="position:absolute;top:-20px;left:10px;width:40px;height:30px;background:#fff;border-radius:10px;"></div></div>` },
     { time: 37.5, text: "И беспамятство", anim: `<div style="width:100px;height:100px;border-radius:50%;background:#222;filter:blur(8px);"></div>` },
     { time: 40, text: "Мне заменит мой подъезд", anim: `<div style="width:100px;height:150px;border:2px solid #555;position:relative;"><div style="position:absolute;bottom:0;width:100%;height:80%;background:#222;"></div><div style="position:absolute;top:20px;left:20px;width:10px;height:10px;background:#facc15;border-radius:50%;"></div></div>` },
@@ -213,7 +223,6 @@
     { time: 50, text: "Как же тут забыться", anim: `<div class="eye" style="animation-duration: 1.5s;"></div>` },
     { time: 52.5, text: "Если задаюсь вопросами", anim: `<div style="font-size:60px; font-weight:bold; color:#facc15; animation:pulseWave 2s infinite;">?</div>` },
     
-    // ПРИПЕВ 1
     { time: 55, text: "Какова цена свободы?", anim: `<div style="font-size:60px; filter:drop-shadow(0 0 20px #facc15); animation:ring 1s infinite alternate;">🔗</div>` },
     { time: 58, text: "Это материнские слезы", anim: `<div style="width:60px;height:80px;background:#3b82f6;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;filter:drop-shadow(0 0 15px #3b82f6);animation:floatPill 2s infinite;"></div>` },
     { time: 61, text: "И цена моего обмана", anim: `<div style="font-size:50px; filter:grayscale(1);">🎭</div>` },
@@ -235,7 +244,6 @@
       <div style="position:absolute; bottom:30px; font-weight:900; font-size:24px; color:#facc15; text-shadow:0 0 10px #facc15;">08:25</div>
     ` },
     
-    // КУПЛЕТ 2 (Тайминги примерно)
     { time: 80, text: "В родительском гнезде", anim: `<div style="font-size:50px;">🏠</div>` },
     { time: 83, text: "Больше места нет", anim: `<div style="font-size:50px; color:#888;">🚪</div>` },
     { time: 86, text: "Но я к нему привязан", anim: `<div style="font-size:50px;">🪢</div>` },
@@ -253,7 +261,6 @@
     { time: 122, text: "Лишние часы", anim: `<div class="alarm-clock"><div class="clock-face"><div class="hand hour"></div><div class="hand minute"></div><div class="hand second"></div></div></div>` },
     { time: 125, text: "Что я могу спросить себя", anim: `<div style="font-size:50px;">🤔</div>` },
     
-    // ПРИПЕВ 2
     { time: 128, text: "Какова цена свободы?", anim: `<div style="font-size:60px; filter:drop-shadow(0 0 20px #facc15); animation:ring 1s infinite alternate;">🔗</div>` },
     { time: 131, text: "Это материнские слезы", anim: `<div style="width:60px;height:80px;background:#3b82f6;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;filter:drop-shadow(0 0 15px #3b82f6);animation:floatPill 2s infinite;"></div>` },
     { time: 134, text: "И цена моего обмана", anim: `<div style="font-size:50px; filter:grayscale(1);">🎭</div>` },
@@ -275,7 +282,6 @@
       <div style="position:absolute; bottom:30px; font-weight:900; font-size:24px; color:#facc15; text-shadow:0 0 10px #facc15;">08:25</div>
     ` },
 
-    // ФИНАЛ (повторы)
     { time: 153, text: "Я <span class='highlight'>не буду спать</span>", anim: `<div class="eye"></div>` },
     { time: 156, text: "Я <span class='highlight'>не буду спать</span>", anim: `<div class="eye" style="transform:rotate(5deg);"></div>` },
     { time: 159, text: "Я <span class='highlight'>не буду спать</span>", anim: `<div class="eye" style="transform:rotate(-5deg);"></div>` },
@@ -303,6 +309,7 @@
 
   let slideEls = [];
   let activeIndex = -1;
+  let isPlaying = false;
 
   slidesData.forEach((slide, index) => {
     const el = document.createElement('div');
@@ -339,14 +346,35 @@
     return m + ':' + (s < 10 ? '0' : '') + s;
   }
 
+  // ХИТРЫЙ ЗАПУСК ДЛЯ ТЕЛЕФОНОВ
   playBtn.addEventListener('click', () => {
-    if (audio.paused) audio.play();
-    else audio.pause();
+    if (!isPlaying) {
+      // Если трек не загружен, принудительно грузим его
+      if (audio.readyState === 0) {
+        audio.load();
+      }
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
+          isPlaying = true;
+          playBtn.textContent = '⏸';
+        }).catch(error => {
+          console.log("Ошибка воспроизведения:", error);
+          alert("Нажмите еще раз, телефон загружает трек.");
+        });
+      }
+    } else {
+      audio.pause();
+      isPlaying = false;
+      playBtn.textContent = '▶';
+    }
   });
 
-  audio.addEventListener('play', () => playBtn.textContent = '⏸');
-  audio.addEventListener('pause', () => playBtn.textContent = '▶');
-  audio.addEventListener('loadedmetadata', () => totalTimeEl.textContent = formatTime(audio.duration));
+  audio.addEventListener('play', () => { isPlaying = true; playBtn.textContent = '⏸'; });
+  audio.addEventListener('pause', () => { isPlaying = false; playBtn.textContent = '▶'; });
+  audio.addEventListener('loadedmetadata', () => {
+    totalTimeEl.textContent = formatTime(audio.duration);
+  });
 
   audio.addEventListener('timeupdate', () => {
     const t = audio.currentTime;
