@@ -113,7 +113,7 @@
   .ios-card {
     width: 90%;
     max-width: 400px;
-    height: 320px;
+    height: 340px;
     background: #17171c;
     border-radius: 28px;
     border: 1px solid #333;
@@ -124,7 +124,7 @@
     flex-direction: column;
   }
 
-  /* Верхняя панель карточки (Заголовок) */
+  /* Верхняя панель карточки */
   .card-header {
     padding: 16px 20px;
     display: flex;
@@ -137,7 +137,6 @@
     width: 36px;
     height: 36px;
     border-radius: 10px;
-    background: #facc15;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -183,7 +182,7 @@
     z-index: 10;
   }
   .status-pill::before {
-    content: ''; width: 8px; height: 8px; border-radius: 50%; background: #facc15;
+    content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--pill-color, #facc15);
   }
 
   /* Область иллюстрации */
@@ -197,40 +196,74 @@
     overflow: hidden;
   }
 
-  /* ================= ИЛЛЮСТРАЦИИ (SVG) ================= */
+  /* ================= ИЛЛЮСТРАЦИИ ================= */
   
-  /* 1. Дом */
+  /* 1. Утро (Город) */
+  .bg-sunrise { position: absolute; inset: 0; background: linear-gradient(180deg, #2a1b38 0%, #141020 100%); }
+  .city-bg { position: absolute; bottom: 0; width: 100%; height: 50%; display: flex; justify-content: space-around; align-items: flex-end; }
+  .building { background: #111; border-radius: 2px 2px 0 0; position: relative; }
+  .window { position: absolute; width: 4px; height: 4px; background: #facc15; border-radius: 1px; animation: blinkWindow 4s infinite alternate; }
+  @keyframes blinkWindow { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+  .digital-clock {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    background: rgba(20, 20, 25, 0.85); backdrop-filter: blur(10px);
+    border: 1px solid #333; border-radius: 20px; padding: 20px 30px;
+    display: flex; gap: 10px; font-family: monospace; font-size: 48px; font-weight: bold; color: #fff;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+  }
+  .clock-part { background: #0f0f13; padding: 5px 15px; border-radius: 10px; }
+
+  /* 2. Спорт ТВ */
+  .bg-sport { position: absolute; inset: 0; background: #0f1c16; }
+  .tv-screen {
+    position: absolute; top: 10%; left: 5%; width: 90%; height: 60%;
+    background: #2a7a44; border: 4px solid #111; border-radius: 8px; overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+  }
+  .field { position: absolute; inset: 10px; border: 2px solid rgba(255,255,255,0.4); border-radius: 2px; }
+  .field::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 60px; height: 60px; border: 2px solid rgba(255,255,255,0.4); border-radius: 50%; }
+  .field::after { content: ''; position: absolute; top: 0; left: 50%; height: 100%; width: 2px; background: rgba(255,255,255,0.4); }
+  .score-board { position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.7); padding: 4px 10px; border-radius: 4px; font-size: 12px; font-weight: bold; }
+  .channel-tag { position: absolute; bottom: 10px; right: 10px; background: rgba(0,0,0,0.7); padding: 4px 10px; border-radius: 4px; font-size: 10px; font-weight: bold; color: #a78bfa; }
+  .tv-stand { position: absolute; bottom: 15%; left: 10%; width: 80%; height: 15%; background: #1a1a1a; border-radius: 4px 4px 0 0; }
+  .cig-ash { position: absolute; right: 15%; bottom: 18%; width: 30px; height: 8px; background: #888; border-radius: 4px; transform: rotate(15deg); }
+  .cig-ash::after { content: ''; position: absolute; top: -4px; left: -4px; width: 8px; height: 8px; background: #ff4500; border-radius: 50%; box-shadow: 0 0 10px #ff4500; animation: smokeRise 2s infinite; }
+  @keyframes smokeRise { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-20px) scale(2); } }
+
+  /* 3. Настройки */
+  .bg-settings { position: absolute; inset: 0; background: linear-gradient(180deg, #17171c, #0a0a0f); }
+  .settings-list { width: 100%; padding: 10px 20px; }
+  .setting-item { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid #222; color: #ccc; font-weight: 600; font-size: 16px; }
+  .toggle { width: 44px; height: 24px; background: #333; border-radius: 12px; position: relative; }
+  .toggle::after { content: ''; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; background: #888; border-radius: 50%; }
+  .modal { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(30,30,40,0.95); backdrop-filter: blur(10px); border-radius: 20px; padding: 20px; width: 260px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.5); border: 1px solid #444; }
+  .modal-title { font-size: 16px; font-weight: 700; margin-bottom: 5px; }
+  .modal-sub { font-size: 12px; color: #888; margin-bottom: 20px; }
+  .modal-btns { display: flex; gap: 10px; }
+  .modal-btn { flex: 1; padding: 10px; border-radius: 12px; font-size: 14px; font-weight: 600; border: none; cursor: pointer; }
+  .btn-cancel { background: rgba(255,255,255,0.1); color: #fff; }
+  .btn-save { background: #333; color: #555; }
+
+  /* 4. Дом */
   .bg-house { position: absolute; inset: 0; background: linear-gradient(180deg, #2a2438 0%, #1a1423 100%); }
   .stars { position: absolute; inset: 0; background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 30px 30px; opacity: 0.3; }
   .house-scene { width: 100%; height: 100%; position: relative; z-index: 2; }
   .rope { stroke-dasharray: 4 4; animation: dash 2s linear infinite; }
   @keyframes dash { to { stroke-dashoffset: -16; } }
-  
   .text-priyazan { position: absolute; top: 20px; right: 20px; font-size: 24px; font-weight: 900; color: #facc15; text-shadow: 0 0 15px rgba(250, 204, 21, 0.5); letter-spacing: 2px; }
-  .text-proch { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #fff; color: #000; font-size: 10px; font-weight: 700; padding: 4px 8px; border-radius: 8px; }
 
-  /* 2. Календарь */
+  /* 5. Календарь */
   .bg-calendar { position: absolute; inset: 0; background: linear-gradient(180deg, #131b2e 0%, #0a0f1c 100%); }
   .calendar-scene { width: 100%; height: 100%; position: relative; z-index: 2; }
-  .float-cal { animation: floatCal 4s ease-in-out infinite; transform-origin: center; }
+  .float-cal { animation: floatCal 4s ease-in-out infinite; }
   @keyframes floatCal { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-10px) rotate(2deg); } }
 
-  /* 3. Будильник (iOS стиль) */
-  .bg-clock { position: absolute; inset: 0; background: radial-gradient(circle at center, #1c1c24 0%, #0a0a0f 100%); }
-  .clock-scene { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; position: relative; z-index: 2; }
-  
-  /* 4. Таблетка (iOS стиль) */
-  .bg-pill { position: absolute; inset: 0; background: radial-gradient(circle at center, #241416 0%, #0f0a0a 100%); }
-  .pill-scene { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; position: relative; z-index: 2; }
-
-  /* 5. Глаз (iOS стиль) */
-  .bg-eye { position: absolute; inset: 0; background: radial-gradient(circle at center, #1a1a1a 0%, #050505 100%); }
-  .eye-scene { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; position: relative; z-index: 2; }
-
+  /* ====== ОБЩИЕ АНИМАЦИИ ====== */
   .z-text { position: absolute; color: #666; font-weight: 900; font-size: 24px; animation: floatZ 2.5s infinite; font-family: monospace;}
   .z-text:nth-child(2) { animation-delay: 0.8s; font-size: 20px; }
   .z-text:nth-child(3) { animation-delay: 1.6s; font-size: 16px; }
   @keyframes floatZ { 0% { opacity: 0; transform: translate(0, 0) scale(0.5); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(30px, -50px) scale(1.3); } }
+  @keyframes breathe { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.02); opacity: 0.8; } }
 
   /* ПЛЕЕР */
   .player-controls {
@@ -252,7 +285,6 @@
   .progress-wrap { flex: 1; display: flex; align-items: center; gap: 15px; font-size: 12px; color: #666; font-weight: 600; }
   input[type="range"] { flex: 1; -webkit-appearance: none; height: 4px; background: #222; border-radius: 2px; outline: none; cursor: pointer; }
   input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #fff; cursor: pointer; }
-  @keyframes breathe { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.02); opacity: 0.8; } }
 </style>
 </head>
 <body>
@@ -279,81 +311,85 @@
   const slidesData = [
     { time: 0, isIntro: true },
     
-    { time: 18, text: "Какую ночь подряд", type: "eye" },
-    { time: 21, text: "Я <span class='highlight'>не буду спать</span>", type: "clock" },
-    { time: 23, text: "Четвёртый час, уже <span class='highlight'>светло</span>", type: "light" },
-    { time: 25, text: "Ибупрофен не снимет эту <span class='highlight'>боль</span>", type: "pill" },
-    { time: 27.8, text: "И я сна боюсь", type: "eye" },
-    { time: 30, text: "В нём исчезнет вся сладкая печаль", type: "dark" },
-    { time: 33.8, text: "Что я могу испытывать сейчас", type: "thought" },
-    { time: 37, text: "Тёплую постель", type: "bed" },
-    { time: 39.5, text: "И беспамятство", type: "dark" },
-    { time: 41.6, text: "Мне заменит мой подъезд", type: "entrance" },
-    { time: 43.2, text: "И крепкий сигаретный <span class='highlight'>дым</span>", type: "smoke" },
-    { time: 46.2, text: "То что меня ждёт", type: "hourglass" },
-    { time: 48.7, text: "Не даёт покоя", type: "lightning" },
-    { time: 50, text: "Как же тут забыться", type: "eye" },
-    { time: 52, text: "Если задаюсь вопросами", type: "question" },
+    // Куплет 1
+    { time: 8, text: "Какую ночь подряд", type: "eye" },
+    { time: 11, text: "Я <span class='highlight'>не буду спать</span>", type: "clock" },
+    { time: 13, text: "Четвёртый час, уже <span class='highlight'>светло</span>", type: "light" },
+    { time: 16, text: "Ибупрофен не снимет эту <span class='highlight'>боль</span>", type: "pill" },
+    { time: 20, text: "И я сна боюсь", type: "eye" },
+    { time: 22, text: "В нём исчезнет вся сладкая печаль", type: "dark" },
+    { time: 26, text: "Что я могу испытывать сейчас", type: "thought" },
+    { time: 30, text: "Тёплую постель", type: "bed" },
+    { time: 32, text: "И беспамятство", type: "dark" },
+    { time: 34, text: "Мне заменит мой подъезд", type: "entrance" },
+    { time: 37, text: "И крепкий сигаретный <span class='highlight'>дым</span>", type: "smoke" },
+    { time: 40, text: "То что меня ждёт", type: "hourglass" },
+    { time: 42, text: "Не даёт покоя", type: "lightning" },
+    { time: 45, text: "Как же тут забыться", type: "eye" },
+    { time: 48, text: "Если задаюсь вопросами", type: "question" },
     
-    { time: 55, text: "Какова цена свободы?", type: "chain" },
-    { time: 57.8, text: "Это материнские слезы", type: "tear" },
-    { time: 60, text: "И цена моего обмана", type: "mask" },
-    { time: 61.5, text: "Полное разочарование", type: "void" },
-    { time: 64.8, text: "Я боюсь вас всех обидеть", type: "heart" },
-    { time: 67, text: "Но уже иначе не выйдет", type: "dashed" },
-    { time: 68.7, text: "Ведь я всё <span class='highlight'>проспал</span>", type: "clock_slept" },
-    { time: 70.8, text: "Я просто всё <span class='highlight'>проспал</span>", type: "calendar" },
+    // Припев 1
+    { time: 51, text: "Какова цена свободы?", type: "chain" },
+    { time: 54, text: "Это материнские слезы", type: "tear" },
+    { time: 58, text: "И цена моего обмана", type: "mask" },
+    { time: 61, text: "Полное разочарование", type: "void" },
+    { time: 65, text: "Я боюсь вас всех обидеть", type: "heart" },
+    { time: 69, text: "Но уже иначе не выйдет", type: "dashed" },
+    { time: 72, text: "Ведь я всё <span class='highlight'>проспал</span>", type: "clock_slept" },
+    { time: 74, text: "Я просто всё <span class='highlight'>проспал</span>", type: "calendar" },
     
-    { time: 76, text: "В родительском гнезде", type: "house" },
-    { time: 78.8, text: "Больше места нет", type: "door" },
-    { time: 80, text: "Но я к нему привязан", type: "house_rope" },
-    
-    { time: 83, text: "Не решаясь ничего менять", type: "dark" },
-    { time: 86, text: "А где-то в пять утра", type: "time5" },
-    { time: 89, text: "Просмотр спорт-каналов", type: "tv" },
-    { time: 92, text: "Возвращает времена", type: "rewind" },
-    { time: 95, text: "Когда все было просто для меня", type: "light" },
-    { time: 98, text: "Как будто целый год", type: "calendar" },
-    { time: 101, text: "Кто-то хочет мне", type: "eye" },
+    // Куплет 2
+    { time: 77, text: "В родительском гнезде", type: "house" },
+    { time: 79, text: "Больше места нет", type: "door" },
+    { time: 81, text: "Но я к нему привязан", type: "house" },
+    { time: 84, text: "Не решаясь ничего менять", type: "settings" },
+    { time: 88, text: "А где-то в пять утра", type: "sunrise" },
+    { time: 90, text: "Просмотр спорт-каналов", type: "sport" },
+    { time: 93, text: "Возвращает времена", type: "rewind" },
+    { time: 96, text: "Когда все было просто для меня", type: "light" },
+    { time: 100, text: "Как будто целый год", type: "calendar" },
+    { time: 102, text: "Кто-то хочет мне", type: "eye" },
     { time: 104, text: "Что-то важное сказать", type: "thought" },
     { time: 107, text: "А мне следует извлечь урок", type: "book" },
-    { time: 110, text: "Как бы сейчас понять", type: "question" },
+    { time: 111, text: "Как бы сейчас понять", type: "question" },
     { time: 113, text: "Благо или вред", type: "scale" },
-    { time: 116, text: "Лишние часы", type: "clock" },
-    { time: 119, text: "Что я могу спросить себя", type: "thought" },
+    { time: 115, text: "Лишние часы", type: "clock" },
+    { time: 118, text: "Что я могу спросить себя", type: "thought" },
     
-    { time: 122, text: "Какова цена свободы?", type: "chain" },
-    { time: 125, text: "Это материнские слезы", type: "tear" },
+    // Припев 2
+    { time: 121, text: "Какова цена свободы?", type: "chain" },
+    { time: 124, text: "Это материнские слезы", type: "tear" },
     { time: 128, text: "И цена моего обмана", type: "mask" },
     { time: 131, text: "Полное разочарование", type: "void" },
-    { time: 134, text: "Я боюсь вас всех обидеть", type: "heart" },
-    { time: 137, text: "Но уже иначе не выйдет", type: "dashed" },
-    { time: 140, text: "Ведь я всё <span class='highlight'>проспал</span>", type: "clock_slept" },
-    { time: 143, text: "Я просто всё <span class='highlight'>проспал</span>", type: "calendar" },
+    { time: 135, text: "Я боюсь вас всех обидеть", type: "heart" },
+    { time: 138, text: "Но уже иначе не выйдет", type: "dashed" },
+    { time: 142, text: "Ведь я всё <span class='highlight'>проспал</span>", type: "clock_slept" },
+    { time: 144, text: "Я просто всё <span class='highlight'>проспал</span>", type: "calendar" },
 
+    // Финал
     { time: 147, text: "Я <span class='highlight'>не буду спать</span>", type: "eye" },
-    { time: 150, text: "Я <span class='highlight'>не буду спать</span>", type: "eye" },
-    { time: 153, text: "Я <span class='highlight'>не буду спать</span>", type: "eye" },
-    { time: 156, text: "Сегодня я не буду спать", type: "clock" },
+    { time: 149, text: "Я <span class='highlight'>не буду спать</span>", type: "eye" },
+    { time: 151, text: "Я <span class='highlight'>не буду спать</span>", type: "eye" },
+    { time: 153, text: "Сегодня я не буду спать", type: "clock" },
+    { time: 156, text: "Я <span class='highlight'>не буду спать</span>", type: "eye" },
     { time: 159, text: "Я <span class='highlight'>не буду спать</span>", type: "eye" },
-    { time: 162, text: "Я <span class='highlight'>не буду спать</span>", type: "eye" },
+    { time: 161, text: "Я <span class='highlight'>не буду спать</span>", type: "eye" },
+    { time: 163, text: "Ведь я не знаю как", type: "question" },
     { time: 165, text: "Я <span class='highlight'>не буду спать</span>", type: "eye" },
-    { time: 168, text: "Ведь я не знаю как", type: "question" },
-    { time: 171, text: "Я <span class='highlight'>не буду спать</span>", type: "eye" },
-    { time: 174, text: "Я <span class='highlight'>не буду спать</span>", type: "eye" },
+    { time: 168, text: "Я <span class='highlight'>не буду спать</span>", type: "eye" },
+    { time: 170, text: "Я <span class='highlight'>не буду спать</span>", type: "eye" },
+    { time: 172, text: "Сегодня я не буду спать", type: "clock" },
+    { time: 175, text: "Я <span class='highlight'>не буду спать</span>", type: "eye" },
     { time: 177, text: "Я <span class='highlight'>не буду спать</span>", type: "eye" },
-    { time: 180, text: "Сегодня я не буду спать", type: "clock" },
-    { time: 183, text: "Я <span class='highlight'>не буду спать</span>", type: "eye" },
-    { time: 186, text: "Я <span class='highlight'>не буду спать</span>", type: "eye" },
-    { time: 189, text: "Я <span class='highlight'>не буду спать</span>", type: "eye" },
-    { time: 192, text: "Ведь я не знаю как", type: "question" }
+    { time: 180, text: "Я <span class='highlight'>не буду спать</span>", type: "eye" },
+    { time: 182, text: "Ведь я не знаю как", type: "question" }
   ];
 
   // Шаблоны карточек
   const templates = {
     eye: `
       <div class="bg-eye">
-        <div class="eye-scene">
+        <div class="eye-scene" style="display:flex; justify-content:center; align-items:center; height:100%;">
           <svg width="120" height="80" viewBox="0 0 120 80">
             <defs>
               <linearGradient id="eyegrad" x1="0" y1="0" x2="0" y2="1">
@@ -367,10 +403,10 @@
           </svg>
         </div>
       </div>`,
-    
+
     clock: `
       <div class="bg-clock">
-        <div class="clock-scene">
+        <div class="clock-scene" style="display:flex; justify-content:center; align-items:center; height:100%; position:relative;">
           <div style="position:relative; width:120px; height:120px; border-radius:50%; border:6px solid #d4af37; background:#fff; box-shadow:0 10px 30px rgba(0,0,0,0.5); animation:ring 0.5s infinite alternate;">
             <div style="position:absolute; top:-20px; left:-10px; width:40px; height:30px; background:#d4af37; border-radius:50% 50% 0 0;"></div>
             <div style="position:absolute; top:-20px; right:-10px; width:40px; height:30px; background:#d4af37; border-radius:50% 50% 0 0;"></div>
@@ -386,7 +422,7 @@
 
     clock_slept: `
       <div class="bg-clock">
-        <div class="clock-scene">
+        <div class="clock-scene" style="display:flex; justify-content:center; align-items:center; height:100%;">
           <div style="position:relative; width:120px; height:120px; border-radius:50%; border:6px solid #555; background:#222; box-shadow:inset 0 0 20px #000;">
             <div style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); font-family:monospace; font-size:24px; color:#facc15; font-weight:bold;">08:25</div>
           </div>
@@ -395,7 +431,7 @@
 
     pill: `
       <div class="bg-pill">
-        <div class="pill-scene">
+        <div class="pill-scene" style="display:flex; justify-content:center; align-items:center; height:100%;">
           <div style="position:relative;">
             <div style="width:100px; height:40px; background:linear-gradient(to right, #fff 50%, #e74c3c 50%); border-radius:20px; transform:rotate(-30deg); box-shadow:0 15px 25px rgba(0,0,0,0.6);"></div>
             <div style="position:absolute; inset:-30px; border:2px solid rgba(231,76,60,0.3); border-radius:50%; animation:pulseWave 2s infinite;"></div>
@@ -414,9 +450,7 @@
       </div>`,
 
     thought: `
-      <div style="background:linear-gradient(180deg, #1a1a24, #0f0f13); width:100%; height:100%; display:flex; justify-content:center; align-items:center; font-size:60px;">
-        💭
-      </div>`,
+      <div style="background:linear-gradient(180deg, #1a1a24, #0f0f13); width:100%; height:100%; display:flex; justify-content:center; align-items:center; font-size:60px;">💭</div>`,
 
     bed: `
       <div style="background:#111; width:100%; height:100%; display:flex; justify-content:center; align-items:center;">
@@ -489,29 +523,23 @@
       <div class="bg-house">
         <div class="stars"></div>
         <div class="card-header" style="position:absolute; top:0; left:0; width:100%; z-index:10;">
-          <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></div>
+          <div class="card-icon" style="background:#facc15;"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></div>
           <div class="card-titles"><div class="card-title">Дом</div><div class="card-subtitle">не отпускает</div></div>
         </div>
         <div class="status-pill" style="position:absolute; top:60px; left:20px; z-index:10;">натяжение: 37 кг</div>
         <div class="house-scene">
           <svg viewBox="0 0 400 200" style="width:100%; height:100%; position:absolute; bottom:0;">
-            <!-- Дом -->
             <rect x="50" y="100" width="120" height="80" fill="#8c7660" />
             <polygon points="40,100 110,50 180,100" fill="#a03c2c" />
             <rect x="60" y="130" width="30" height="30" fill="#facc15" opacity="0.8" />
             <rect x="130" y="130" width="30" height="50" fill="#3a2e26" />
             <rect x="100" y="40" width="20" height="30" fill="#4a3e36" />
-            <!-- Дым -->
             <circle cx="110" cy="30" r="5" fill="#888" opacity="0.3" />
-            <circle cx="115" cy="20" r="8" fill="#888" opacity="0.2" />
-            <!-- Веревка -->
             <path d="M 170 150 Q 220 170 260 150" stroke="#facc15" stroke-width="3" fill="none" class="rope" />
-            <!-- Чемодан -->
             <rect x="260" y="110" width="60" height="80" rx="10" fill="#c9a96e" />
             <rect x="270" y="90" width="40" height="20" rx="5" fill="none" stroke="#333" stroke-width="4" />
             <circle cx="275" cy="190" r="8" fill="#222" />
             <circle cx="305" cy="190" r="8" fill="#222" />
-            <text x="290" y="155" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold" background="#fff">прочь</text>
           </svg>
           <div class="text-priyazan">ПРИВЯЗАН</div>
         </div>
@@ -530,6 +558,64 @@
             <span style="font-size:80px; font-weight:900; line-height:1;">19</span>
             <span style="font-size:14px; font-weight:700; margin-top:10px;">НОЯБРЯ</span>
             <div style="position:absolute; bottom:0; width:100%; height:40px; background:#e2e8f0; border-radius:0 0 12px 12px;"></div>
+          </div>
+        </div>
+      </div>`,
+
+    sunrise: `
+      <div class="bg-sunrise">
+        <div class="card-header" style="position:absolute; top:0; left:0; width:100%; z-index:10;">
+          <div class="card-icon" style="background:#fb923c;"><svg viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zm0 8c-1.65 0-3-1.35-3-3s1.35-3 3-3 3 1.35 3 3-1.35 3-3 3zm9-3h3v2h-3zm-18 0H0v2h3zm15-6.36l2.12-2.12 1.41 1.41-2.12 2.12zM4.22 19.78l-1.41-1.41 2.12-2.12 1.41 1.41zM11 1h2v3h-2zm0 19h2v3h-2zm-6.36-15.78L2.52 2.1 3.93.69l2.12 2.12zM19.78 19.78l1.41 1.41-2.12 2.12-1.41-1.41z"/></svg></div>
+          <div class="card-titles"><div class="card-title">Рассвет</div><div class="card-subtitle">пятый час</div></div>
+        </div>
+        <div class="status-pill" style="position:absolute; top:60px; left:20px; z-index:10; --pill-color:#fb923c;">время: 05:00</div>
+        <div class="city-bg">
+          <div class="building" style="width:40px; height:80px;"><div class="window" style="top:10px; left:10px;"></div></div>
+          <div class="building" style="width:60px; height:120px;"><div class="window" style="top:20px; left:20px;"></div><div class="window" style="top:40px; left:40px;"></div></div>
+          <div class="building" style="width:50px; height:100px;"><div class="window" style="top:30px; left:15px;"></div></div>
+          <div class="building" style="width:70px; height:140px;"><div class="window" style="top:10px; left:30px;"></div><div class="window" style="top:50px; left:10px;"></div></div>
+          <div class="building" style="width:40px; height:90px;"><div class="window" style="top:15px; left:15px;"></div></div>
+        </div>
+        <div class="digital-clock">
+          <div class="clock-part">04</div><div>:</div><div class="clock-part">59</div>
+        </div>
+      </div>`,
+
+    sport: `
+      <div class="bg-sport">
+        <div class="card-header" style="position:absolute; top:0; left:0; width:100%; z-index:10;">
+          <div class="card-icon" style="background:#34d399;"><svg viewBox="0 0 24 24"><path d="M13 2.05v9.95h9.95c-.53-4.65-4.3-8.42-8.95-8.95zM2.05 13h9.95V2.05C7.35 2.58 3.58 6.35 3.05 11h-1zm1 2c.53 4.65 4.3 8.42 8.95 8.95V14H3.05zm9.95 8.95c4.65-.53 8.42-4.3 8.95-8.95H13v9.95z"/></svg></div>
+          <div class="card-titles"><div class="card-title">Спорт ТВ</div><div class="card-subtitle">ночной эфир</div></div>
+        </div>
+        <div class="status-pill" style="position:absolute; top:60px; left:20px; z-index:10; --pill-color:#34d399;">канал: СПОРТ 3</div>
+        <div class="tv-screen">
+          <div class="field"></div>
+          <div class="score-board">ДИН 0:0 79'</div>
+          <div class="channel-tag">СПОРТ 3</div>
+        </div>
+        <div class="tv-stand"></div>
+        <div class="cig-ash"></div>
+      </div>`,
+
+    settings: `
+      <div class="bg-settings">
+        <div class="card-header" style="position:absolute; top:0; left:0; width:100%; z-index:10;">
+          <div class="card-icon" style="background:#60a5fa;"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg></div>
+          <div class="card-titles"><div class="card-title">Настройки</div><div class="card-subtitle">жизнь</div></div>
+        </div>
+        <div class="status-pill" style="position:absolute; top:60px; left:20px; z-index:10; --pill-color:#60a5fa;">изменений: 0</div>
+        <div class="settings-list" style="margin-top:100px;">
+          <div class="setting-item">Переехать <div class="toggle"></div></div>
+          <div class="setting-item">Найти работу <div class="toggle"></div></div>
+          <div class="setting-item">Сказать <div class="toggle"></div></div>
+          <div class="setting-item">Спать <div class="toggle"></div></div>
+        </div>
+        <div class="modal">
+          <div class="modal-title">Сохранить изменения?</div>
+          <div class="modal-sub">их нет</div>
+          <div class="modal-btns">
+            <button class="modal-btn btn-cancel">Отмена</button>
+            <button class="modal-btn btn-save">Сохранить</button>
           </div>
         </div>
       </div>`
@@ -561,11 +647,8 @@
         </div>
       `;
     } else {
-      // Если есть шаблон, используем его
       let content = templates[slide.type] || templates['eye']; 
-      
-      // Для карточек, где уже есть шапка (house, calendar), мы не добавляем стандартную шапку
-      let needsWrapper = !['house', 'calendar'].includes(slide.type);
+      let needsWrapper = !['house', 'calendar', 'sunrise', 'sport', 'settings'].includes(slide.type);
 
       let cardHtml = '';
       if (needsWrapper) {
@@ -584,7 +667,7 @@
           </div>
         `;
       } else {
-        cardHtml = `<div class="ios-card" style="background:transparent; border:none; box-shadow:none;">${content}</div>`;
+        cardHtml = `<div class="ios-card" style="background:transparent; border:none; box-shadow:none; width:90%; max-width:400px; height:340px; position:relative;">${content}</div>`;
       }
 
       el.innerHTML = `
