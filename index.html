@@ -518,6 +518,216 @@
     .card-illustration::after { animation:none; }
   }
 
+
+  /* КИНОШНАЯ НОЧНАЯ ЗИМА: дальний план, панельные дома и ели */
+  .winter-scene{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,#071426 0%,#101f35 55%,#26364a 100%);}
+  .winter-scene svg{position:absolute;inset:0;width:100%;height:100%;}
+  .winter-scene .winter-skyglow{position:absolute;width:55%;height:45%;left:22%;top:8%;border-radius:50%;background:rgba(132,177,220,.12);filter:blur(35px);animation:moonGlow 7s ease-in-out infinite alternate;}
+  .winter-scene .snow-ground{position:absolute;left:-10%;right:-10%;bottom:-17%;height:42%;border-radius:50% 50% 0 0;background:linear-gradient(180deg,#dce9f5,#8fa8bf 75%,#526b84);box-shadow:0 -8px 35px rgba(205,229,248,.12);}
+  .winter-scene .snow-drift{position:absolute;left:-15%;right:-15%;bottom:8%;height:18%;border-radius:50%;background:rgba(220,235,248,.38);filter:blur(8px);animation:drift 9s ease-in-out infinite alternate;}
+  .winter-scene .fir{transform-origin:bottom center;animation:firSway 6s ease-in-out infinite alternate;}
+  .winter-scene .fir:nth-of-type(2n){animation-delay:-2.5s;}
+  .winter-scene .window-glow{animation:windowWarm 4.5s ease-in-out infinite alternate;}
+  .winter-scene .falling-flakes{animation:flakesTravel 15s linear infinite;}
+  .card-illustration>.winter-scene{z-index:4;opacity:.72;mix-blend-mode:screen;}
+  .card-illustration>:not(.winter-scene){position:relative;z-index:2;}
+  .ios-card>.winter-scene{z-index:4;opacity:.72;mix-blend-mode:screen;}
+  .ios-card>.winter-scene~*{position:relative;z-index:2;}
+  .winter-scene+.card-illustration-content{position:relative;z-index:2;}
+  @keyframes moonGlow{from{opacity:.55;transform:scale(.9)}to{opacity:1;transform:scale(1.12)}}
+  @keyframes drift{from{transform:translateX(-2%) translateY(3px)}to{transform:translateX(3%) translateY(-5px)}}
+  @keyframes firSway{from{transform:rotate(-1deg)}to{transform:rotate(1deg)}}
+  @keyframes windowWarm{from{opacity:.45}to{opacity:1;filter:drop-shadow(0 0 5px #f6c879)}}
+  @keyframes flakesTravel{from{transform:translateY(-8%)}to{transform:translateY(12%)}}
+  .slide.active .winter-scene{animation:winterReveal 1.15s ease both;}
+  @keyframes winterReveal{from{opacity:0;filter:blur(8px);transform:scale(1.04)}to{opacity:1;filter:blur(0);transform:scale(1)}}
+  @media(prefers-reduced-motion:reduce){.winter-scene *{animation:none!important}}
+
+
+  /* МЯГКИЙ КИНОПЕРЕХОД МЕЖДУ СЦЕНАМИ */
+  .stage {
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .stage::before {
+    content: "";
+    position: absolute;
+    width: min(72vw, 680px);
+    height: min(72vw, 680px);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    background: radial-gradient(circle, rgba(91,130,180,.12), rgba(91,130,180,0) 68%);
+    filter: blur(24px);
+    opacity: .8;
+    animation: ambientGlow 12s ease-in-out infinite alternate;
+  }
+  @keyframes ambientGlow {
+    from { transform: translate3d(-5%, 2%, 0) scale(.92); opacity: .48; }
+    to   { transform: translate3d(5%, -2%, 0) scale(1.08); opacity: .9; }
+  }
+  .slide {
+    display: flex !important;
+    visibility: hidden;
+    opacity: 0;
+    z-index: 1;
+    transform: translate3d(0, 18px, 0) scale(.985);
+    filter: blur(5px);
+    transition:
+      opacity 1.05s cubic-bezier(.22,.61,.36,1),
+      transform 1.15s cubic-bezier(.22,.61,.36,1),
+      filter 1.05s ease,
+      visibility 0s linear 1.15s;
+    will-change: opacity, transform, filter;
+    pointer-events: none;
+  }
+  .slide.active {
+    visibility: visible;
+    opacity: 1;
+    z-index: 2;
+    transform: translate3d(0,0,0) scale(1);
+    filter: blur(0);
+    transition:
+      opacity 1.05s cubic-bezier(.22,.61,.36,1),
+      transform 1.15s cubic-bezier(.22,.61,.36,1),
+      filter 1.05s ease,
+      visibility 0s;
+    pointer-events: auto;
+    animation: none !important;
+  }
+  .slide.active .ios-card {
+    animation: cardFloatSoft 9s ease-in-out infinite !important;
+  }
+  .slide.active .slide-text {
+    animation: textFloatSoft 7s ease-in-out infinite !important;
+  }
+  .slide.active .card-icon,
+  .slide.active .card-illustration svg,
+  .slide.active .card-illustration > div[style*="font-size"] {
+    animation: none !important;
+  }
+  .slide.active .winter-scene {
+    animation: none !important;
+  }
+  @keyframes cardFloatSoft {
+    0%,100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-3px) scale(1.003); }
+  }
+  @keyframes textFloatSoft {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-1.5px); }
+  }
+  .ios-card {
+    transition: box-shadow .8s ease, border-color .8s ease, background .8s ease;
+  }
+  .slide.active .ios-card {
+    box-shadow: 0 24px 72px rgba(0,0,0,.62), 0 0 34px rgba(125,170,220,.09), inset 0 1px 0 rgba(255,255,255,.14);
+  }
+  .slide-text {
+    text-shadow: 0 5px 26px rgba(0,0,0,.72), 0 0 24px rgba(160,190,230,.08);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stage::before { animation: none; }
+    .slide, .slide.active { transition: opacity .2s ease; transform: none; filter: none; }
+    .slide.active .ios-card, .slide.active .slide-text { animation: none !important; }
+  }
+
+
+  /* PERFORMANCE PATCH: оставляем плавность, убираем тяжёлые эффекты */
+  body::before, body::after {
+    animation: none !important;
+    filter: none !important;
+    opacity: .055;
+  }
+  .stage {
+    perspective: none !important;
+    transform: none !important;
+    will-change: auto !important;
+    animation: none !important;
+  }
+  .stage::before {
+    animation: none !important;
+    filter: none !important;
+    opacity: .28;
+  }
+  /* Один лёгкий переход вместо одновременных blur/scale/rotate */
+  .slide {
+    display: flex !important;
+    visibility: hidden;
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) !important;
+    filter: none !important;
+    transition:
+      opacity .62s ease,
+      transform .62s cubic-bezier(.22,.61,.36,1),
+      visibility 0s linear .62s !important;
+    will-change: opacity, transform;
+    backface-visibility: hidden;
+    pointer-events: none;
+  }
+  .slide.active {
+    visibility: visible;
+    opacity: 1;
+    transform: translate3d(0,0,0) !important;
+    transition:
+      opacity .62s ease,
+      transform .62s cubic-bezier(.22,.61,.36,1),
+      visibility 0s !important;
+    pointer-events: auto;
+    animation: none !important;
+  }
+  /* Неактивные карточки не тратят ресурсы на анимации */
+  .slide:not(.active) *,
+  .slide:not(.active) *::before,
+  .slide:not(.active) *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .slide.active .ios-card,
+  .slide.active .slide-text,
+  .slide.active .card-icon,
+  .slide.active .card-illustration svg,
+  .slide.active .card-illustration > div,
+  .slide.active .winter-scene,
+  .slide.active .winter-scene * {
+    animation: none !important;
+  }
+  .ios-card {
+    transform: none !important;
+    transform-style: flat !important;
+    transition: box-shadow .35s ease, border-color .35s ease !important;
+    box-shadow: 0 18px 44px rgba(0,0,0,.52), inset 0 1px 0 rgba(255,255,255,.1) !important;
+  }
+  .ios-card::after { animation: none !important; display: none !important; }
+  .card-illustration::after { animation: none !important; opacity: .22 !important; }
+  .winter-scene .winter-skyglow,
+  .winter-scene .snow-drift { filter: none !important; animation: none !important; }
+  .winter-scene .fir,
+  .winter-scene .window-glow,
+  .winter-scene .falling-flakes { animation: none !important; }
+  .winter-scene { contain: paint; }
+  .player-controls,
+  .fullscreen-btn,
+  .status-pill,
+  button.volume-icon {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .slide-text,
+  .intro-slide .slide-text {
+    filter: none !important;
+    text-shadow: 0 3px 14px rgba(0,0,0,.65);
+  }
+  .highlight { text-shadow: 0 0 9px rgba(250,204,21,.28) !important; }
+  .stage.is-playing { animation: none !important; }
+  @media (max-width: 700px) {
+    .ios-card { box-shadow: 0 14px 34px rgba(0,0,0,.48) !important; }
+    .player-controls { box-shadow: 0 -8px 24px rgba(0,0,0,.18) !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .slide, .slide.active { transition: opacity .15s linear !important; transform: none !important; }
+  }
+
 </style>
 </head>
 <body>
@@ -852,6 +1062,35 @@
       </div>`
   };
 
+  // Декоративные зимние планы для отдельных карточек: хвойный лес и панельный двор СССР.
+  function winterScene(kind = 'trees') {
+    const panel = kind === 'panel';
+    return `<div class="winter-scene" aria-hidden="true">
+      <div class="winter-skyglow"></div>
+      <svg viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="winterNight${panel?'P':'T'}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071426"/><stop offset="1" stop-color="#344b65"/></linearGradient>
+          <linearGradient id="snowHill${panel?'P':'T'}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e4edf6"/><stop offset="1" stop-color="#8da6bf"/></linearGradient>
+        </defs>
+        <circle cx="315" cy="42" r="19" fill="#dceafa" opacity=".8"/><circle cx="315" cy="42" r="29" fill="#b7d6f5" opacity=".12"/>
+        <g fill="#d9e8f7" opacity=".65"><circle cx="40" cy="28" r="1.2"/><circle cx="95" cy="48" r="1"/><circle cx="180" cy="24" r="1.3"/><circle cx="250" cy="67" r="1"/><circle cx="365" cy="82" r="1.2"/></g>
+        ${panel ? `<g>
+          <path d="M0 75 L400 75 L400 190 L0 190Z" fill="#27384b" opacity=".35"/>
+          <path d="M18 88 L18 38 L125 38 L125 88Z" fill="#65788a"/><path d="M12 38 L130 38 L120 29 L22 29Z" fill="#a9bbca"/>
+          <path d="M140 104 L140 20 L285 20 L285 104Z" fill="#53697e"/><path d="M134 20 L291 20 L278 10 L148 10Z" fill="#b5c5d2"/>
+          <path d="M300 91 L300 48 L390 48 L390 91Z" fill="#718395"/><path d="M294 48 L396 48 L385 40 L305 40Z" fill="#c0ceda"/>
+          <g class="window-glow" fill="#f7c879"><path d="M31 49h10v13H31zM54 49h10v13H54zM78 49h10v13H78zM102 49h10v13h-10zM154 31h12v15h-12zM181 31h12v15h-12zM209 31h12v15h-12zM237 31h12v15h-12zM154 61h12v15h-12zM181 61h12v15h-12zM209 61h12v15h-12zM237 61h12v15h-12zM319 57h10v12h-10zM344 57h10v12h-10zM369 57h10v12h-10z"/></g>
+          <path d="M0 111 Q80 100 160 116 T400 108 L400 230 L0 230Z" fill="url(#snowHillP)"/>
+        </g>` : `<g class="fir" fill="#102b35"><path d="M45 180 L68 75 L91 180Z"/><path d="M52 145 L68 48 L84 145Z"/><path d="M285 188 L315 54 L345 188Z"/><path d="M294 145 L315 29 L336 145Z"/><path d="M350 190 L370 100 L390 190Z"/></g>
+          <g fill="#dce9f5" opacity=".9"><path d="M58 103 L68 48 L78 103Z"/><path d="M303 94 L315 29 L327 94Z"/><path d="M361 140 L370 100 L379 140Z"/></g>
+          <path d="M0 155 Q80 130 155 160 T400 150 L400 230 L0 230Z" fill="url(#snowHillT)"/>`}
+        <path d="M0 190 Q95 165 185 190 T400 180 L400 230 L0 230Z" fill="#e6eef7" opacity=".55"/>
+        <g class="falling-flakes" fill="#fff" opacity=".75"><circle cx="22" cy="75" r="1.5"/><circle cx="118" cy="95" r="1.2"/><circle cx="205" cy="62" r="1.6"/><circle cx="260" cy="118" r="1.2"/><circle cx="365" cy="112" r="1.5"/><circle cx="80" cy="145" r="1"/><circle cx="330" cy="155" r="1.1"/></g>
+      </svg><div class="snow-ground"></div><div class="snow-drift"></div>
+    </div>`;
+  }
+  const winterTypes = new Set(['entrance','house','sunrise','dark','eye','bed','lightning','thought','question','calendar','clock','clock_slept','door','rewind']);
+
   const audio = document.getElementById('audio');
   const stage = document.getElementById('stage');
   const playBtn = document.getElementById('playBtn');
@@ -990,11 +1229,12 @@
             </div>
             <div class="card-illustration">
               ${content}
+              ${winterTypes.has(slide.type) ? winterScene(['entrance','house','door'].includes(slide.type) ? 'panel' : 'trees') : ''}
             </div>
           </div>
         `;
       } else {
-        cardHtml = `<div class="ios-card" style="background:transparent; border:none; box-shadow:none; width:90%; max-width:400px; height:340px; position:relative;">${content}</div>`;
+        cardHtml = `<div class="ios-card" style="background:transparent; border:none; box-shadow:none; width:90%; max-width:400px; height:340px; position:relative; overflow:hidden;">${content}${winterTypes.has(slide.type) ? winterScene(['house'].includes(slide.type) ? 'panel' : 'trees') : ''}</div>`;
       }
 
       el.innerHTML = `
